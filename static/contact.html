@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contactez Entr'AideS : formulaire de contact, email, téléphone, réseaux sociaux. Association de pair-aidance dans les Pyrénées-Orientales.">
+    <title>Contact — Entr'AideS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Entr'AideS, accueil">
+            <span class="brand-name">Entr<span class="brand-mark">’</span>AideS</span>
+            <span class="brand-caption">PAIR-AIDANCE <span>•</span> PARTAGE <span>•</span> POUVOIR D'AGIR</span>
+        </a>
+        <nav aria-label="Navigation principale">
+            <a href="pair-aidance.html">La pair-aidance</a>
+            <a href="actions.html">Nos actions</a>
+            <a href="association.html">L'association</a>
+            <a class="nav-cta" href="rejoindre.html">Nous rejoindre</a>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <section class="hero page-width" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Nous écrire</p>
+                <h1 id="hero-title">Une question,<br><span>une envie ?</span></h1>
+                <p class="hero-intro">Vous souhaitez nous rencontrer, proposer un projet, devenir bénévole, demander une intervention ou simplement en savoir plus ? Nous serons ravis d'échanger avec vous.</p>
+            </div>
+            <figure class="hero-visual">
+                <img src="assets/images/action-groupe.jpg"
+                    alt="Échange entre membres d'Entr'AideS">
+                <figcaption><span class="caption-dot"></span> La porte est ouverte</figcaption>
+            </figure>
+            <div class="hero-spark" aria-hidden="true"></div>
+        </section>
+
+        <section class="section page-width" aria-labelledby="contact-title">
+            <div class="section-heading" data-reveal="left">
+                <p class="eyebrow">Coordonnées</p>
+                <h2 id="contact-title">Nous<br><span>contacter</span></h2>
+            </div>
+
+            <div class="action-grid" style="margin-top: 30px;">
+                <article class="action-card contact-card" data-reveal>
+                    <span class="card-number">📧</span>
+                    <h3>Par email</h3>
+                    <p><a href="mailto:contact@entraides-asso.fr">contact@entraides-asso.fr</a></p>
+                    <p style="font-size: 13px; color: var(--muted);">Réponse sous 48h ouvrées</p>
+                </article>
+
+                <article class="action-card contact-card" data-reveal>
+                    <span class="card-number">📍</span>
+                    <h3>Sur le territoire</h3>
+                    <p>Pyrénées-Orientales<br>Occitanie</p>
+                    <p style="font-size: 13px; color: var(--muted);">Actions itinérantes sur le département</p>
+                </article>
+
+                <article class="action-card contact-card" data-reveal>
+                    <span class="card-number">🤝</span>
+                    <h3>Nous rencontrer</h3>
+                    <p>Ateliers, événements, permanences :<br><a href="actualites.html">Voir les prochaines dates</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section page-width" aria-labelledby="form-title" style="padding-top: 60px;">
+            <div class="section-heading" data-reveal="left">
+                <p class="eyebrow">Formulaire</p>
+                <h2 id="form-title">Nous<br><span>écrire</span></h2>
+            </div>
+
+            <form class="contact-form" data-reveal="right" action="https://formspree.io/f/entraides" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="nom">Prénom <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="nom" name="nom" required autocomplete="given-name" placeholder="Votre prénom">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="votre@email.fr">
+                </div>
+
+                <div class="form-group">
+                    <label for="sujet">Sujet <span class="required" aria-hidden="true">*</span></label>
+                    <select id="sujet" name="sujet" required>
+                        <option value="">— Choisir un sujet —</option>
+                        <option value="adhesion">Adhésion / Devenir membre</option>
+                        <option value="benevolat">Bénévolat</option>
+                        <option value="don">Faire un don / Mécénat</option>
+                        <option value="partenariat">Devenir partenaire</option>
+                        <option value="intervention">Demander une intervention</option>
+                        <option value="pair-aidance">Question sur la pair-aidance</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Votre message..."></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="rgpd" name="rgpd" required>
+                    <label for="rgpd">J'accepte que mes données soient utilisées pour me recontacter dans le cadre de cette demande. <a href="mentions-legales.html">En savoir plus</a></label>
+                </div>
+
+                <button type="submit" class="button button-blue" style="width: 100%; max-width: 300px;">
+                    Envoyer <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="form-note" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="section page-width" aria-labelledby="reseaux-title" style="padding-top: 60px;">
+            <div class="section-heading" data-reveal="left">
+                <p class="eyebrow">Suivez-nous</p>
+                <h2 id="reseaux-title">Réseaux<br><span>sociaux</span></h2>
+            </div>
+
+            <div data-reveal="right">
+                <div class="social-links">
+                    <a class="social-link" href="https://www.facebook.com/entraides66" target="_blank" rel="noopener" aria-label="Facebook Entr'AideS">
+                        <span aria-hidden="true">📘</span> Facebook
+                    </a>
+                    <a class="social-link" href="https://www.instagram.com/entraides66" target="_blank" rel="noopener" aria-label="Instagram Entr'AideS">
+                        <span aria-hidden="true">📷</span> Instagram
+                    </a>
+                    <a class="social-link" href="https://www.linkedin.com/company/entraides" target="_blank" rel="noopener" aria-label="LinkedIn Entr'AideS">
+                        <span aria-hidden="true">💼</span> LinkedIn
+                    </a>
+                    <a class="social-link" href="https://www.helloasso.com/associations/entraides" target="_blank" rel="noopener" aria-label="HelloAsso Entr'AideS">
+                        <span aria-hidden="true">❤️</span> HelloAsso
+                    </a>
+                </div>
+                <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">Rejoignez notre communauté pour ne rien manquer de nos actualités et actions !</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner">
+            <a class="brand footer-brand" href="index.html">
+                <span class="brand-name">Entr<span class="brand-mark">’</span>AideS</span>
+                <span class="brand-caption">PAIR-AIDANCE <span>•</span> PARTAGE <span>•</span> POUVOIR D'AGIR</span>
+            </a>
+            <a href="mailto:contact@entraides-asso.fr">contact@entraides-asso.fr</a>
+            <p>© Entr'AideS · Pyrénées-Orientales</p>
+        </div>
+    </footer>
+    <script src="assets/js/scroll-reveal.js" defer></script>
+</body>
+
+</html>
