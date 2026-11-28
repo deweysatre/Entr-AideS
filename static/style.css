@@ -23,29 +23,6 @@
     --content-width: 1160px;
 }
 
-html[data-theme="dark"] {
-    color-scheme: dark;
-    --blue: #087FAE;
-    --deep-blue: #B4DDF2;
-    --green: #A4D65E;
-    --soft-green: #B7D990;
-    --yellow: #FFE7A6;
-    --paper: #111B23;
-    --ink: #E8EEF2;
-    --muted: #BAC7CE;
-    --line: #334650;
-    --surface: #192630;
-    --surface-blue: #172B37;
-    --surface-green: #192A1F;
-    --surface-notice: #203427;
-    --notice-ink: #D6E7D5;
-    --header-bg: rgba(17, 27, 35, 0.97);
-    --band-bg: #203748;
-    --badge-blue: #263D4A;
-    --badge-green: #2B3D28;
-    --badge-yellow: #463C27;
-}
-
 * {
     box-sizing: border-box;
 }
@@ -167,79 +144,6 @@ a:focus-visible {
     border-radius: 999px;
     background: var(--green);
     color: #173A16;
-}
-
-.theme-toggle {
-    position: absolute;
-    top: 50%;
-    right: calc((100% - var(--content-width)) / 2 - 58px);
-    display: grid;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    transform: translateY(-50%);
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--deep-blue);
-    cursor: pointer;
-    box-shadow: none;
-    transition: transform 180ms ease, color 250ms ease;
-}
-
-.theme-toggle:hover {
-    transform: translateY(-50%) scale(1.08);
-    color: var(--green);
-}
-
-.theme-toggle:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
-}
-
-.theme-icon {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
-    transition: opacity 220ms ease, transform 300ms ease;
-}
-
-.icon-sun {
-    opacity: 0;
-    transform: rotate(-45deg) scale(0.7);
-}
-
-html[data-theme="dark"] .icon-moon {
-    opacity: 0;
-    transform: rotate(45deg) scale(0.7);
-}
-
-html[data-theme="dark"] .icon-sun {
-    opacity: 1;
-    transform: rotate(0) scale(1);
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    clip-path: inset(50%);
-}
-
-html.theme-transition *,
-html.theme-transition *::before,
-html.theme-transition *::after {
-    transition-property: background-color, color, border-color, box-shadow, fill, stroke, opacity, transform !important;
-    transition-duration: 420ms !important;
-    transition-timing-function: ease !important;
 }
 
 .hero {
