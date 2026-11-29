@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if actualite %}Modifier{% else %}Nouvelle{% endif %} actualité — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>{% if actualite %}Modifier l'actualité{% else %}Nouvelle actualité{% endif %}</h2>
+    <a class="btn btn-secondary" href="{{ url_for('admin_actualites') }}">Retour à la liste</a>
+</div>
+
+<form method="POST" action="{{ form_action }}">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="titre">Titre *</label>
+            <input type="text" id="titre" name="titre" value="{{ actualite.titre if actualite else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date">Date (YYYY-MM-DD) *</label>
+            <input type="date" id="date" name="date" value="{{ actualite.date if actualite else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date_affichage">Date d'affichage</label>
+            <input type="text" id="date_affichage" name="date_affichage" value="{{ actualite.date_affichage if actualite else '' }}" placeholder="Ex: 22 septembre 2026">
+            <p class="form-help">Format libre pour l'affichage public</p>
+        </div>
+        <div class="form-group">
+            <label for="type">Type *</label>
+            <select id="type" name="type" required>
+                <option value="evenement" {% if actualite and actualite.type == 'evenement' %}selected{% endif %}>Événement</option>
+                <option value="projet" {% if actualite and actualite.type == 'projet' %}selected{% endif %}>Projet</option>
+                <option value="atelier" {% if actualite and actualite.type == 'atelier' %}selected{% endif %}>Atelier</option>
+                <option value="intervention" {% if actualite and actualite.type == 'intervention' %}selected{% endif %}>Intervention</option>
+                <option value="sensibilisation" {% if actualite and actualite.type == 'sensibilisation' %}selected{% endif %}>Sensibilisation</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="statut">Statut *</label>
+            <select id="statut" name="statut" required>
+                <option value="a_venir" {% if actualite and actualite.statut == 'a_venir' %}selected{% endif %}>À venir</option>
+                <option value="en_cours" {% if actualite and actualite.statut == 'en_cours' %}selected{% endif %}>En cours</option>
+                <option value="realisee" {% if actualite and actualite.statut == 'realisee' %}selected{% endif %}>Réalisée</option>
+                <option value="archivee" {% if actualite and actualite.statut == 'archivee' %}selected{% endif %}>Archivée</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="image">Image (chemin relatif)</label>
+            <input type="text" id="image" name="image" value="{{ actualite.image if actualite else '' }}" placeholder="assets/images/actualites/nom-image.jpg">
+            <p class="form-help">Chemin relatif vers static/ (optionnel)</p>
+        </div>
+        <div class="form-group">
+            <label for="lien_action">ID Action liée (optionnel)</label>
+            <input type="number" id="lien_action" name="lien_action" value="{{ actualite.lien_action if actualite else '' }}" min="0" placeholder="Ex: 1">
+            <p class="form-help">Lien vers une action détaillée (ID de database/actions.json)</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="resume">Résumé *</label>
+            <textarea id="resume" name="resume" required rows="3">{{ actualite.resume if actualite else '' }}</textarea>
+            <p class="form-help">Affiché dans la liste des actualités (max ~300 caractères)</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="contenu">Contenu complet</label>
+            <textarea id="contenu" name="contenu" rows="6">{{ actualite.contenu if actualite else '' }}</textarea>
+            <p class="form-help">Contenu détaillé pour une future page détail (optionnel)</p>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_actualites') }}">Annuler</a>
+    </div>
+</form>
+{% endblock %}

@@ -50,10 +50,10 @@
 | Tags | Mots-clés pour filtrage | ✅ `tags: []` |
 | **Action** | ✅ Terminé : `database/actions.json` v2.0 déployé, API unifiée `/api/actions`, filtres JS (type, statut, année), grille actions détaillées |
 
-### 4. Page Actualités — Système "à venir → réalisé" (P0) ❌ **NON FAIT**
+### 4. Page Actualités — Système "à venir → réalisé" (P0) ✅ **FAIT**
 - Cahier : "Système simple permettant de passer ensuite une action de « à venir » vers « actions réalisées » sans recréer toute la page"
-- Actuel : HTML statique dans `actualites.html` (pas d'API, pas de rendu dynamique, pas de bouton basculement)
-- **Action** : Utiliser API + champ `statut: "a_venir" \| "realisee" \| "archivee"` + bouton JS simple pour basculer
+- Actuel : API `/api/actualites` + `database/actualites.json` avec champ `statut: "a_venir" \| "en_cours" \| "realisee" \| "archivee"` + admin CRUD complet
+- **Action** : ✅ Terminé (commit 8a62544) - Rendu dynamique via API, filtres statut côté front, admin pour créer/modifier/supprimer
 
 ### 5. Page Association — Compléments (P1) ❌ **NON FAIT**
 | Élément | Actuel | Action |
@@ -186,7 +186,7 @@
 | -------- | ---------- | ----------- | ---------- | ---- |
 | **P0** | `database/actions.json` | Étendre schéma v2.0 : `partenaires`, `images`, `documents`, `porteur`, `statut`, `type`, `tags` | 30 min | ✅ |
 | **P0** | `static/actions.html` | Adapter rendu pour nouveaux champs + filtres par type/année/statut | 1h | ✅ |
-| **P0** | `static/actualites.html` | Rendre dynamique via API + bouton "basculer en réalisé" (JS simple) | 1h | ❌ |
+| **P0** | `static/actualites.html` | Rendre dynamique via API + bouton "basculer en réalisé" (JS simple) | 1h | ✅ |
 | **P1** | `static/index.html` | Ajouter 2 CTA manquants + mention intérêt général | 30 min | ✅ |
 | **P1** | `static/pair-aidance.html` | Ajouter section témoignages (structure JSON + rendu) | 1h | ✅ |
 | **P1** | `static/association.html` | Remplacer placeholders photos + ajouter section membres opt-in | 45 min | ❌ |
@@ -230,12 +230,13 @@
 - [x] Arborescence 9 pages complète
 - [x] SEO base (meta description, titres, URLs, lang=fr)
 - [x] Sécurité formulaires (Formspree honeypot, pas de trackers)
-- [x] Interface admin `/admin` (Basic Auth, CRUD actions/témoignages) + `ADMIN_GUIDE.md`
+- [x] Interface admin `/admin` (Basic Auth, CRUD actions/témoignages/actualités) + `ADMIN_GUIDE.md`
+- [x] API `/api/actualites` + `database/actualites.json` + rendu dynamique `actualites.html` (filtres statut)
 
 ### ❌ À FAIRE
 - [x] Schéma JSON v2.0 déployé + API filtrantes
 - [x] `actions.html` : filtres année/type/statut fonctionnels
-- [ ] `actualites.html` : dynamique + bouton basculement statut
+- [x] `actualites.html` : dynamique + bouton basculement statut
 - [x] `index.html` : 4 CTA + mention intérêt général
 - [x] `pair-aidance.html` : section témoignages
 - [ ] `association.html` : photo bureau + section membres

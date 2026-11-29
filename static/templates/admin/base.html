@@ -260,6 +260,7 @@
             <nav class="admin-nav">
                 <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">Tableau de bord</a>
                 <a href="{{ url_for('admin_actions') }}" class="{% if request.endpoint == 'admin_actions' %}active{% endif %}">Actions</a>
+                <a href="{{ url_for('admin_actualites') }}" class="{% if request.endpoint == 'admin_actualites' %}active{% endif %}">Actualités</a>
                 <a href="{{ url_for('admin_temoignages') }}" class="{% if request.endpoint == 'admin_temoignages' %}active{% endif %}">Témoignages</a>
                 <a href="{{ url_for('index') }}" target="_blank">Voir le site</a>
             </nav>

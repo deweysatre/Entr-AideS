@@ -1,0 +1,67 @@
+{
+  "actualites": [
+    {
+      "id": 1,
+      "titre": "Journée d'échanges USSAP / CEMÉA",
+      "date": "2026-09-22",
+      "date_affichage": "22 septembre 2026",
+      "resume": "Une belle rencontre autour de la pair-aidance avec des professionnels et des personnes concernées. Échanges riches, partages d'expériences et nouvelles perspectives.",
+      "contenu": "Le 22 septembre 2026, Entr'AideS a organisé une journée d'échanges en partenariat avec l'USSAP et les CEMÉA. Cette rencontre a permis de faire connaître la pair-aidance auprès des professionnels de santé et du social, et de valoriser le savoir expérientiel des personnes concernées. Plus de 80 participants ont échangé sur les pratiques, les freins et les leviers pour développer la pair-aidance sur le territoire.",
+      "type": "evenement",
+      "statut": "realisee",
+      "image": "assets/images/actions/journee-echanges-2026-1.jpg",
+      "lien_action": 1
+    },
+    {
+      "id": 2,
+      "titre": "Commando des Barjos — Palau-del-Vidre",
+      "date": "2026-06-14",
+      "date_affichage": "14 juin 2026",
+      "resume": "Action sportive et inclusive, moment de partage et de dépassement de soi. La pair-aidance vécue sur le terrain, dans la bonne humeur et l'entraide.",
+      "contenu": "Le Commando des Barjos est un événement sportif inclusif où personnes valides et en situation de handicap courent ensemble. Une belle démonstration de mixité et de dépassement de soi. Entr'AideS était présente aux côtés d'Action Santé pour soutenir cette initiative.",
+      "type": "evenement",
+      "statut": "realisee",
+      "image": "assets/images/actions/commando-barjos-2026-1.jpg",
+      "lien_action": 2
+    },
+    {
+      "id": 3,
+      "titre": "HACKXION — 3e année consécutive retenue",
+      "date": "2026-11-15",
+      "date_affichage": "Novembre 2026",
+      "resume": "Notre projet HACKXION retenu pour la troisième fois ! Preuve de la pertinence de notre approche : co-construire avec les personnes concernées pour l'accessibilité.",
+      "contenu": "Troisième année consécutive que le projet HACKXION est sélectionné. Ce hackathon réunit étudiants, professionnels et personnes concernées pour co-créer des solutions innovantes autour du handicap et de l'autonomie. Une fierté pour l'association et ses partenaires.",
+      "type": "projet",
+      "statut": "en_cours",
+      "image": "assets/images/actions/hackxion-2026-1.jpg",
+      "lien_action": 3
+    },
+    {
+      "id": 4,
+      "titre": "Nouveaux ateliers mensuels de partage",
+      "date": "2026-10-01",
+      "date_affichage": "Octobre 2026",
+      "resume": "Lancement d'un cycle d'ateliers thématiques animés par des pairs-aidants formés : gestion des émotions, communication bienveillante, connaissance de ses droits.",
+      "contenu": "À partir d'octobre 2026, Entr'AideS propose un cycle d'ateliers mensuels ouverts à tous. Chaque session aborde une thématique concrète : gestion des émotions, communication bienveillante, connaissance de ses droits, orientation vers les ressources. Animés par des pairs-aidants formés, dans le respect du rythme de chacun.",
+      "type": "atelier",
+      "statut": "a_venir",
+      "image": "",
+      "lien_action": 5
+    },
+    {
+      "id": 5,
+      "titre": "Interventions en formation santé/social 2026-2027",
+      "date": "2026-09-01",
+      "date_affichage": "Septembre 2026",
+      "resume": "Programme d'interventions auprès d'étudiants et futurs professionnels pour sensibiliser à la pair-aidance. Témoignages, mises en situation, échanges.",
+      "contenu": "Dans le cadre de l'axe 'Transmettre & former', Entr'AideS intervient auprès d'étudiants en santé, social et éducation. Format : témoignage de pair-aidant, mise en situation, échanges. Objectif : faire de la personne concernée un partenaire des apprentissages.",
+      "type": "intervention",
+      "statut": "a_venir",
+      "image": "",
+      "lien_action": 7
+    }
+  ],
+  "meta": {
+    "updated_at": "2026-11-29T17:00:25.161680"
+  }
+}

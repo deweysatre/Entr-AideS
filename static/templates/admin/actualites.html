@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% block title %}Gestion des actualités — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Actualités</h2>
+    <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}">Nouvelle actualité</a>
+</div>
+
+{% if actualites %}
+<table class="admin-table" data-reveal>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Image</th>
+            <th>Action liée</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for act in actualites %}
+        <tr>
+            <td>{{ act.id }}</td>
+            <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ act.titre }}</td>
+            <td><span class="badge badge-{{ act.type }}">{{ act.type }}</span></td>
+            <td><span class="badge badge-{{ act.statut }}">{{ act.statut }}</span></td>
+            <td>{{ act.date_affichage or act.date }}</td>
+            <td>{% if act.image %}<span style="font-size: 12px; color: var(--muted);">✓</span>{% else %}<span style="color: var(--muted);">—</span>{% endif %}</td>
+            <td>{% if act.lien_action %}{{ act.lien_action }}{% else %}<span style="color: var(--muted);">—</span>{% endif %}</td>
+            <td>
+                <div class="actions-cell">
+                    <a class="btn-icon" href="{{ url_for('admin_actualite_edit', actualite_id=act.id) }}">Modifier</a>
+                    <form action="{{ url_for('admin_actualite_delete', actualite_id=act.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Supprimer cette actualité ?');">
+                        <button type="submit" class="btn-icon delete">Supprimer</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state" data-reveal>
+    <div class="icon">📰</div>
+    <p>Aucune actualité pour le moment.</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}" style="margin-top: 16px;">Créer la première actualité</a>
+</div>
+{% endif %}
+{% endblock %}

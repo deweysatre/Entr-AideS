@@ -12,6 +12,10 @@
         <div class="stat-label">Actions détaillées</div>
     </div>
     <div class="stat-card" data-reveal>
+        <div class="stat-number">{{ actualites_count }}</div>
+        <div class="stat-label">Actualités</div>
+    </div>
+    <div class="stat-card" data-reveal>
         <div class="stat-number">{{ temoignages_count }}</div>
         <div class="stat-label">Témoignages</div>
     </div>
@@ -22,6 +26,8 @@
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
         <a class="btn btn-primary" href="{{ url_for('admin_actions') }}">Gérer les actions</a>
         <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}">Nouvelle action</a>
+        <a class="btn btn-primary" href="{{ url_for('admin_actualites') }}">Gérer les actualités</a>
+        <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}">Nouvelle actualité</a>
         <a class="btn btn-secondary" href="{{ url_for('admin_temoignages') }}">Gérer les témoignages</a>
         <a class="btn btn-secondary" href="{{ url_for('admin_temoignage_new') }}">Nouveau témoignage</a>
     </div>
