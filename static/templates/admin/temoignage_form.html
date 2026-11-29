@@ -10,16 +10,20 @@
 <form method="POST" action="{{ form_action }}">
     <div class="form-grid">
         <div class="form-group">
-            <label for="auteur">Auteur *</label>
-            <input type="text" id="auteur" name="auteur" value="{{ temoignage.auteur if temoignage else '' }}" required placeholder="Prénom Nom">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" value="{{ temoignage.prenom if temoignage else '' }}" required placeholder="Prénom">
         </div>
         <div class="form-group">
+            <label for="role">Rôle *</label>
+            <input type="text" id="role" name="role" value="{{ temoignage.role if temoignage else '' }}" required placeholder="Ex: Pair-aidant, Participant, Partenaire...">
+        </div>
+        <div class="form-group">
+            <label for="date">Date (optionnel)</label>
+            <input type="date" id="date" name="date" value="{{ temoignage.date if temoignage else '' }}">
+        </div>
+        <div class="form-group full-width">
             <label for="contexte">Contexte *</label>
-            <input type="text" id="contexte" name="contexte" value="{{ temoignage.contexte if temoignage else '' }}" required placeholder="Ex: Pair-aidant, Participant, Partenaire...">
-        </div>
-        <div class="form-group">
-            <label for="date">Date *</label>
-            <input type="date" id="date" name="date" value="{{ temoignage.date if temoignage else '' }}" required>
+            <input type="text" id="contexte" name="contexte" value="{{ temoignage.contexte if temoignage else '' }}" required placeholder="Ex: Bénévole depuis 2023, Membre depuis 2024...">
         </div>
         <div class="form-group full-width">
             <label for="texte">Témoignage *</label>

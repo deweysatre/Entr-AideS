@@ -319,10 +319,11 @@ def admin_temoignage_new():
         temoignages = load_temoignages()
         new_temoignage = {
             "id": max([t["id"] for t in temoignages], default=0) + 1,
-            "auteur": request.form.get("auteur", ""),
+            "prenom": request.form.get("prenom", ""),
+            "role": request.form.get("role", ""),
             "contexte": request.form.get("contexte", ""),
             "texte": request.form.get("texte", ""),
-            "date": request.form.get("date", datetime.now().strftime("%Y-%m-%d")),
+            "date": request.form.get("date", ""),
         }
         temoignages.append(new_temoignage)
         save_temoignages(temoignages)
@@ -347,7 +348,8 @@ def admin_temoignage_edit(temoignage_id):
     if request.method == "POST":
         temoignage.update(
             {
-                "auteur": request.form.get("auteur", ""),
+                "prenom": request.form.get("prenom", ""),
+                "role": request.form.get("role", ""),
                 "contexte": request.form.get("contexte", ""),
                 "texte": request.form.get("texte", ""),
                 "date": request.form.get("date", ""),

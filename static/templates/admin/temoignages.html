@@ -12,7 +12,8 @@
     <thead>
         <tr>
             <th>ID</th>
-            <th>Auteur</th>
+            <th>Nom</th>
+            <th>Rôle</th>
             <th>Contexte</th>
             <th>Date</th>
             <th>Texte (aperçu)</th>
@@ -23,7 +24,8 @@
         {% for t in temoignages %}
         <tr>
             <td>{{ t.id }}</td>
-            <td>{{ t.auteur }}</td>
+            <td>{{ t.prenom }}</td>
+            <td>{{ t.role }}</td>
             <td>{{ t.contexte }}</td>
             <td>{{ t.date }}</td>
             <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.texte }}</td>
