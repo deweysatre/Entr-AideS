@@ -78,11 +78,11 @@
 - Actuel : Aucun numéro de téléphone dans `contact.html`
 - **Action** : Ajouter si fourni par l'association
 
-### 9. Administration / Mises à jour — Point 5 cahier (P2) ❌ **NON FAIT**
+### 9. Administration / Mises à jour — Point 5 cahier (P2) ✅ **FAIT**
 | Besoin | Actuel | Solution recommandée |
 | ------ | ------ | -------------------- |
-| Interface admin simple (modifier actualités, actions, textes, photos) | ❌ Aucun | **TinaCMS** (gratuit, git-based) ou interface Flask protégée |
-| Notice prise en main | ❌ | Rédiger `ADMIN_GUIDE.md` |
+| Interface admin simple (modifier actualités, actions, textes, photos) | ✅ Interface Flask `/admin` protégée par Basic Auth | Interface Flask Blueprint (actions, témoignages, CRUD complet) |
+| Notice prise en main | ✅ `ADMIN_GUIDE.md` créé | Documentation complète : connexions, CRUD, workflow déploiement, API, bonnes pratiques |
 
 ### 10. Hébergement / Domaine — Point 6 cahier (P2) ❌ **NON FAIT**
 | Besoin | Actuel | Action |
@@ -193,8 +193,8 @@
 | **P1** | `static/partenaires.html` | Intégrer vrais logos + `alt` text | 45 min | ❌ |
 | **P1** | `static/contact.html` | Ajouter téléphone si fourni | 15 min | ❌ |
 | **P1** | `static/rejoindre.html` | Vérifier formulation juridique fiscale (article CGI) | 30 min | 🟡 Partiel |
-| **P2** | Admin CMS | Choix solution : **TinaCMS** (gratuit, git-based) ou interface Flask simple | 2-4h | ❌ |
-| **P2** | `ADMIN_GUIDE.md` | Notice prise en main (éditer JSON, déployer, workflow) | 1h | ❌ |
+| **P2** | Admin CMS | Interface Flask `/admin` avec Basic Auth (actions, témoignages, CRUD) | 2-4h | ✅ |
+| **P2** | `ADMIN_GUIDE.md` | Notice prise en main (éditer JSON, déployer, workflow) | 1h | ✅ |
 | **P2** | `ACCES_RECAPITULATIF.md` | Récapitulatif accès (domaine, hébergement, repo, APIs, Formspree) | 30 min | ❌ |
 | **P2** | SEO | `sitemap.xml`, `robots.txt`, meta `og:`/`twitter:` sur chaque page | 30 min | ❌ |
 | **P3** | Accessibilité | Audit RGAA simplifié + déclaration mise à jour | 2h | ❌ |
@@ -230,6 +230,7 @@
 - [x] Arborescence 9 pages complète
 - [x] SEO base (meta description, titres, URLs, lang=fr)
 - [x] Sécurité formulaires (Formspree honeypot, pas de trackers)
+- [x] Interface admin `/admin` (Basic Auth, CRUD actions/témoignages) + `ADMIN_GUIDE.md`
 
 ### ❌ À FAIRE
 - [x] Schéma JSON v2.0 déployé + API filtrantes
@@ -241,7 +242,7 @@
 - [ ] `partenaires.html` : logos réels + alt
 - [ ] `rejoindre.html` : formulation fiscale vérifiée (article CGI)
 - [ ] `contact.html` : téléphone si fourni
-- [ ] Admin CMS configuré + `ADMIN_GUIDE.md` remis
+- [x] Admin CMS configuré + `ADMIN_GUIDE.md` remis
 - [ ] `ACCES_RECAPITULATIF.md` remis (domaine, hébergement, repo, APIs, Formspree, HelloAsso)
 - [ ] SEO : `sitemap.xml`, `robots.txt`, meta `og:`/`twitter:`
 - [ ] HTTPS prod + sauvegardes documentées

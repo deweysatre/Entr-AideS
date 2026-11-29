@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if action %}Modifier{% else %}Nouvelle{% endif %} action — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>{% if action %}Modifier l'action{% else %}Nouvelle action{% endif %}</h2>
+    <a class="btn btn-secondary" href="{{ url_for('admin_actions') }}">Retour à la liste</a>
+</div>
+
+<form method="POST" action="{{ form_action }}">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="titre">Titre *</label>
+            <input type="text" id="titre" name="titre" value="{{ action.titre if action else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date">Date (YYYY-MM-DD) *</label>
+            <input type="date" id="date" name="date" value="{{ action.date if action else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date_affichage">Date d'affichage</label>
+            <input type="text" id="date_affichage" name="date_affichage" value="{{ action.date_affichage if action else '' }}" placeholder="Ex: 22 septembre 2026">
+            <p class="form-help">Format libre pour l'affichage public</p>
+        </div>
+        <div class="form-group">
+            <label for="annee">Année *</label>
+            <input type="number" id="annee" name="annee" value="{{ action.annee if action else 2026 }}" min="2022" max="2030" required>
+        </div>
+        <div class="form-group">
+            <label for="type">Type *</label>
+            <select id="type" name="type" required>
+                <option value="evenement" {% if action and action.type == 'evenement' %}selected{% endif %}>Événement</option>
+                <option value="projet" {% if action and action.type == 'projet' %}selected{% endif %}>Projet</option>
+                <option value="atelier" {% if action and action.type == 'atelier' %}selected{% endif %}>Atelier</option>
+                <option value="intervention" {% if action and action.type == 'intervention' %}selected{% endif %}>Intervention</option>
+                <option value="sensibilisation" {% if action and action.type == 'sensibilisation' %}selected{% endif %}>Sensibilisation</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="statut">Statut *</label>
+            <select id="statut" name="statut" required>
+                <option value="a_venir" {% if action and action.statut == 'a_venir' %}selected{% endif %}>À venir</option>
+                <option value="en_cours" {% if action and action.statut == 'en_cours' %}selected{% endif %}>En cours</option>
+                <option value="realisee" {% if action and action.statut == 'realisee' %}selected{% endif %}>Réalisée</option>
+                <option value="archivee" {% if action and action.statut == 'archivee' %}selected{% endif %}>Archivée</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="porteur">Porteur *</label>
+            <input type="text" id="porteur" name="porteur" value="{{ action.porteur if action else 'EntraideS' }}" required>
+            <p class="form-help">"EntraideS" ou nom de l'organisme porteur (ex: Action Santé)</p>
+        </div>
+        <div class="form-group">
+            <label for="lieu">Lieu</label>
+            <input type="text" id="lieu" name="lieu" value="{{ action.lieu if action else '' }}" placeholder="Ex: USSAP / CEMÉA, Perpignan">
+        </div>
+        <div class="form-group full-width">
+            <label for="partenaires">Partenaires</label>
+            <input type="text" id="partenaires" name="partenaires" value="{{ action.partenaires|join(', ') if action else '' }}" placeholder="Séparés par des virgules (ex: USSAP, CEMÉA)">
+            <p class="form-help">Noms des partenaires séparés par des virgules</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="images">Images (chemins relatifs)</label>
+            <input type="text" id="images" name="images" value="{{ action.images|join(', ') if action else '' }}" placeholder="assets/images/actions/nom-image.jpg">
+            <p class="form-help">Chemins relatifs vers static/, séparés par des virgules</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="tags">Tags</label>
+            <input type="text" id="tags" name="tags" value="{{ action.tags|join(', ') if action else '' }}" placeholder="Séparés par des virgules (ex: sensibilisation, pair-aidance)">
+            <p class="form-help">Mots-clés pour le filtrage, séparés par des virgules</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="description_courte">Description courte *</label>
+            <textarea id="description_courte" name="description_courte" required>{{ action.description_courte if action else '' }}</textarea>
+            <p class="form-help">Affichée dans la grille des actions (max ~200 caractères)</p>
+        </div>
+        <div class="form-group full-width">
+            <label for="description_longue">Description longue</label>
+            <textarea id="description_longue" name="description_longue">{{ action.description_longue if action else '' }}</textarea>
+            <p class="form-help">Pour une future page détail d'action</p>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_actions') }}">Annuler</a>
+    </div>
+</form>
+{% endblock %}

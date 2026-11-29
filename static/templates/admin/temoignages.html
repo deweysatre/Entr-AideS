@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% block title %}Gestion des témoignages — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Témoignages</h2>
+    <a class="btn btn-primary" href="{{ url_for('admin_temoignage_new') }}">Nouveau témoignage</a>
+</div>
+
+{% if temoignages %}
+<table class="admin-table" data-reveal>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Auteur</th>
+            <th>Contexte</th>
+            <th>Date</th>
+            <th>Texte (aperçu)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in temoignages %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.auteur }}</td>
+            <td>{{ t.contexte }}</td>
+            <td>{{ t.date }}</td>
+            <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.texte }}</td>
+            <td>
+                <div class="actions-cell">
+                    <a class="btn-icon" href="{{ url_for('admin_temoignage_edit', temoignage_id=t.id) }}">Modifier</a>
+                    <form action="{{ url_for('admin_temoignage_delete', temoignage_id=t.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Supprimer ce témoignage ?');">
+                        <button type="submit" class="btn-icon delete">Supprimer</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state" data-reveal>
+    <div class="icon">💬</div>
+    <p>Aucun témoignage pour le moment.</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_temoignage_new') }}" style="margin-top: 16px;">Créer le premier témoignage</a>
+</div>
+{% endif %}
+{% endblock %}

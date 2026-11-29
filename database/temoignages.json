@@ -1,36 +1,36 @@
 {
-  "temoignages": [
-    {
-      "id": 1,
-      "prenom": "Marie",
-      "role": "Pair-aidante formée",
-      "texte": "Quand j'ai commencé mon accompagnement, je ne savais pas si j'étais légitime. La formation m'a permis de structurer mon vécu, de poser des mots sur mon expérience. Aujourd'hui, quand je rencontre quelqu'un qui traverse ce que j'ai traversé, je sais que je peux être une ressource sans m'effacer.",
-      "contexte": "Bénévole depuis 2023"
-    },
-    {
-      "id": 2,
-      "prenom": "Thomas",
-      "role": "Participant aux groupes d'entraide",
-      "texte": "Ce qui m'a frappé, c'est de ne plus être seul avec mes questions. Échanger avec des personnes qui ont 'été là' change tout : on ne nous donne pas des réponses toutes faites, on nous aide à trouver les nôtres. C'est ça, la force de la pair-aidance.",
-      "contexte": "Membre depuis 2024"
-    },
-    {
-      "id": 3,
-      "prenom": "Sophie",
-      "role": "Professionnelle de santé partenaire",
-      "texte": "Travailler avec les pair-aidants d'Entr'AideS a transformé ma pratique. Ils apportent ce que aucune formation ne peut donner : la compréhension intime du parcours patient. C'est un complément indispensable, pas une concurrence.",
-      "contexte": "Infirmière en psychiatrie"
-    },
-    {
-      "id": 4,
-      "prenom": "Karim",
-      "role": "Proche aidant",
-      "texte": "En tant que frère d'une personne en situation de handicap, j'ai longtemps cherché où me situer. La pair-aidance m'a offert un espace où mon vécu de proche est reconnu comme une expertise à part entière. J'ai trouvé ma place.",
-      "contexte": "Engagé depuis 2022"
+    "temoignages": [
+        {
+            "id": 1,
+            "prenom": "Marie",
+            "role": "Pair-aidante formée",
+            "texte": "Quand j'ai commencé mon accompagnement, je ne savais pas si j'étais légitime. La formation m'a permis de structurer mon vécu, de poser des mots sur mon expérience. Aujourd'hui, quand je rencontre quelqu'un qui traverse ce que j'ai traversé, je sais que je peux être une ressource sans m'effacer.",
+            "contexte": "Bénévole depuis 2023"
+        },
+        {
+            "id": 2,
+            "prenom": "Thomas",
+            "role": "Participant aux groupes d'entraide",
+            "texte": "Ce qui m'a frappé, c'est de ne plus être seul avec mes questions. Échanger avec des personnes qui ont 'été là' change tout : on ne nous donne pas des réponses toutes faites, on nous aide à trouver les nôtres. C'est ça, la force de la pair-aidance.",
+            "contexte": "Membre depuis 2024"
+        },
+        {
+            "id": 3,
+            "prenom": "Sophie",
+            "role": "Professionnelle de santé partenaire",
+            "texte": "Travailler avec les pair-aidants d'Entr'AideS a transformé ma pratique. Ils apportent ce que aucune formation ne peut donner : la compréhension intime du parcours patient. C'est un complément indispensable, pas une concurrence.",
+            "contexte": "Infirmière en psychiatrie"
+        },
+        {
+            "id": 4,
+            "prenom": "Karim",
+            "role": "Proche aidant",
+            "texte": "En tant que frère d'une personne en situation de handicap, j'ai longtemps cherché où me situer. La pair-aidance m'a offert un espace où mon vécu de proche est reconnu comme une expertise à part entière. J'ai trouvé ma place.",
+            "contexte": "Engagé depuis 2022"
+        }
+    ],
+    "meta": {
+        "created_at": "2026-11-29",
+        "version": "1.0"
     }
-  ],
-  "meta": {
-    "created_at": "2026-11-29",
-    "version": "1.0"
-  }
 }

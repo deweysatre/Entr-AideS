@@ -1,7 +1,20 @@
 import json
+import os
+from datetime import datetime
+from functools import wraps
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, send_from_directory
+from flask import (
+    Flask,
+    Response,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
 
 app = Flask(
     __name__,
@@ -9,6 +22,13 @@ app = Flask(
     static_url_path="/static",
     template_folder="static/templates",
 )
+
+# Configuration admin
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY", "dev-secret-change-in-production"
+)
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "changeme")
 
 # Chemin vers les fichiers de données
 BASE_DIR = Path(__file__).parent
@@ -24,6 +44,52 @@ def load_temoignages():
             return data.get("temoignages", [])
     except (FileNotFoundError, json.JSONDecodeError):
         return []
+
+
+def load_actions():
+    """Charge les actions depuis le fichier JSON."""
+    try:
+        with open(ACTIONS_DB_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {"axes_action": [], "actions": [], "prochaines_actions": []}
+
+
+def save_actions(data):
+    """Sauvegarde les actions dans le fichier JSON."""
+    data["meta"] = data.get("meta", {})
+    data["meta"]["updated_at"] = datetime.now().isoformat()
+    with open(ACTIONS_DB_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def save_temoignages(data):
+    """Sauvegarde les témoignages dans le fichier JSON."""
+    with open(TEMOIGNAGES_DB_PATH, "w", encoding="utf-8") as f:
+        json.dump({"temoignages": data}, f, ensure_ascii=False, indent=2)
+
+
+# --- Admin Auth ---
+def check_auth(username, password):
+    return username == ADMIN_USERNAME and password == ADMIN_PASSWORD
+
+
+def authenticate():
+    return Response(
+        "Authentification requise", 401, {"WWW-Authenticate": 'Basic realm="Admin"'}
+    )
+
+
+def requires_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username, auth.password):
+            return authenticate()
+        return f(*args, **kwargs)
+
+    return decorated
+
 
 # Mapping URL -> (endpoint_name, template_name)
 PAGE_TEMPLATES = {
@@ -78,6 +144,202 @@ def get_actions():
 @app.route("/<path:filename>")
 def serve_static_file(filename: str):
     return send_from_directory(app.static_folder, filename)
+
+
+# --- Admin Routes ---
+@app.route("/admin")
+@requires_auth
+def admin_dashboard():
+    actions_data = load_actions()
+    temoignages = load_temoignages()
+    return render_template(
+        "admin/dashboard.html",
+        actions_count=len(actions_data.get("actions", [])),
+        temoignages_count=len(temoignages),
+        axes_count=len(actions_data.get("axes_action", [])),
+    )
+
+
+@app.route("/admin/actions")
+@requires_auth
+def admin_actions():
+    actions_data = load_actions()
+    return render_template(
+        "admin/actions.html",
+        actions=actions_data.get("actions", []),
+        axes=actions_data.get("axes_action", []),
+    )
+
+
+@app.route("/admin/actions/new", methods=["GET", "POST"])
+@requires_auth
+def admin_action_new():
+    if request.method == "POST":
+        actions_data = load_actions()
+        new_action = {
+            "id": max([a["id"] for a in actions_data.get("actions", [])], default=0) + 1,
+            "titre": request.form.get("titre", ""),
+            "date": request.form.get("date", ""),
+            "date_affichage": request.form.get("date_affichage", ""),
+            "description_courte": request.form.get("description_courte", ""),
+            "description_longue": request.form.get("description_longue", ""),
+            "type": request.form.get("type", "evenement"),
+            "statut": request.form.get("statut", "a_venir"),
+            "porteur": request.form.get("porteur", "EntraideS"),
+            "lieu": request.form.get("lieu", ""),
+            "partenaires": [p.strip() for p in request.form.get("partenaires", "").split(",") if p.strip()],
+            "images": [i.strip() for i in request.form.get("images", "").split(",") if i.strip()],
+            "documents": [],
+            "annee": int(request.form.get("annee", datetime.now().year)),
+            "tags": [t.strip() for t in request.form.get("tags", "").split(",") if t.strip()],
+        }
+        actions_data.setdefault("actions", []).append(new_action)
+        save_actions(actions_data)
+        flash("Action créée avec succès", "success")
+        return redirect(url_for("admin_actions"))
+    return render_template("admin/action_form.html", action=None, form_action=url_for("admin_action_new"))
+
+
+@app.route("/admin/actions/<int:action_id>/edit", methods=["GET", "POST"])
+@requires_auth
+def admin_action_edit(action_id):
+    actions_data = load_actions()
+    action = next((a for a in actions_data.get("actions", []) if a["id"] == action_id), None)
+    if not action:
+        flash("Action non trouvée", "error")
+        return redirect(url_for("admin_actions"))
+
+    if request.method == "POST":
+        action.update({
+            "titre": request.form.get("titre", ""),
+            "date": request.form.get("date", ""),
+            "date_affichage": request.form.get("date_affichage", ""),
+            "description_courte": request.form.get("description_courte", ""),
+            "description_longue": request.form.get("description_longue", ""),
+            "type": request.form.get("type", "evenement"),
+            "statut": request.form.get("statut", "a_venir"),
+            "porteur": request.form.get("porteur", "EntraideS"),
+            "lieu": request.form.get("lieu", ""),
+            "partenaires": [p.strip() for p in request.form.get("partenaires", "").split(",") if p.strip()],
+            "images": [i.strip() for i in request.form.get("images", "").split(",") if i.strip()],
+            "annee": int(request.form.get("annee", datetime.now().year)),
+            "tags": [t.strip() for t in request.form.get("tags", "").split(",") if t.strip()],
+        })
+        save_actions(actions_data)
+        flash("Action modifiée avec succès", "success")
+        return redirect(url_for("admin_actions"))
+    return render_template("admin/action_form.html", action=action, form_action=url_for("admin_action_edit", action_id=action_id))
+
+
+@app.route("/admin/actions/<int:action_id>/delete", methods=["POST"])
+@requires_auth
+def admin_action_delete(action_id):
+    actions_data = load_actions()
+    actions_data["actions"] = [a for a in actions_data.get("actions", []) if a["id"] != action_id]
+    save_actions(actions_data)
+    flash("Action supprimée", "success")
+    return redirect(url_for("admin_actions"))
+
+
+@app.route("/admin/temoignages")
+@requires_auth
+def admin_temoignages():
+    temoignages = load_temoignages()
+    return render_template("admin/temoignages.html", temoignages=temoignages)
+
+
+@app.route("/admin/temoignages/new", methods=["GET", "POST"])
+@requires_auth
+def admin_temoignage_new():
+    if request.method == "POST":
+        temoignages = load_temoignages()
+        new_temoignage = {
+            "id": max([t["id"] for t in temoignages], default=0) + 1,
+            "auteur": request.form.get("auteur", ""),
+            "contexte": request.form.get("contexte", ""),
+            "texte": request.form.get("texte", ""),
+            "date": request.form.get("date", datetime.now().strftime("%Y-%m-%d")),
+        }
+        temoignages.append(new_temoignage)
+        save_temoignages(temoignages)
+        flash("Témoignage créé avec succès", "success")
+        return redirect(url_for("admin_temoignages"))
+    return render_template("admin/temoignage_form.html", temoignage=None, form_action=url_for("admin_temoignage_new"))
+
+
+@app.route("/admin/temoignages/<int:temoignage_id>/edit", methods=["GET", "POST"])
+@requires_auth
+def admin_temoignage_edit(temoignage_id):
+    temoignages = load_temoignages()
+    temoignage = next((t for t in temoignages if t["id"] == temoignage_id), None)
+    if not temoignage:
+        flash("Témoignage non trouvé", "error")
+        return redirect(url_for("admin_temoignages"))
+
+    if request.method == "POST":
+        temoignage.update({
+            "auteur": request.form.get("auteur", ""),
+            "contexte": request.form.get("contexte", ""),
+            "texte": request.form.get("texte", ""),
+            "date": request.form.get("date", ""),
+        })
+        save_temoignages(temoignages)
+        flash("Témoignage modifié avec succès", "success")
+        return redirect(url_for("admin_temoignages"))
+    return render_template("admin/temoignage_form.html", temoignage=temoignage, form_action=url_for("admin_temoignage_edit", temoignage_id=temoignage_id))
+
+
+@app.route("/admin/temoignages/<int:temoignage_id>/delete", methods=["POST"])
+@requires_auth
+def admin_temoignage_delete(temoignage_id):
+    temoignages = load_temoignages()
+    temoignages = [t for t in temoignages if t["id"] != temoignage_id]
+    save_temoignages(temoignages)
+    flash("Témoignage supprimé", "success")
+    return redirect(url_for("admin_temoignages"))
+
+
+# --- API Admin pour actions (pour intégration future) ---
+@app.route("/api/admin/actions", methods=["GET"])
+@requires_auth
+def api_admin_actions():
+    return jsonify(load_actions())
+
+
+@app.route("/api/admin/actions", methods=["POST"])
+@requires_auth
+def api_admin_action_create():
+    actions_data = load_actions()
+    data = request.get_json()
+    new_action = {
+        "id": max([a["id"] for a in actions_data.get("actions", [])], default=0) + 1,
+        **data,
+    }
+    actions_data.setdefault("actions", []).append(new_action)
+    save_actions(actions_data)
+    return jsonify(new_action), 201
+
+
+@app.route("/api/admin/actions/<int:action_id>", methods=["PATCH"])
+@requires_auth
+def api_admin_action_update(action_id):
+    actions_data = load_actions()
+    action = next((a for a in actions_data.get("actions", []) if a["id"] == action_id), None)
+    if not action:
+        return jsonify({"error": "Action non trouvée"}), 404
+    data = request.get_json()
+    action.update(data)
+    save_actions(actions_data)
+    return jsonify(action)
+
+
+@app.route("/api/admin/actions/<int:action_id>", methods=["DELETE"])
+@requires_auth
+def api_admin_action_delete(action_id):
+    actions_data = load_actions()
+    actions_data["actions"] = [a for a in actions_data.get("actions", []) if a["id"] != action_id]
+    save_actions(actions_data)
+    return "", 204
 
 
 if __name__ == "__main__":

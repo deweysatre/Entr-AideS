@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% block title %}Gestion des actions — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Actions détaillées</h2>
+    <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}">Nouvelle action</a>
+</div>
+
+{% if actions %}
+<table class="admin-table" data-reveal>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Porteur</th>
+            <th>Année</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for action in actions %}
+        <tr>
+            <td>{{ action.id }}</td>
+            <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ action.titre }}</td>
+            <td><span class="badge badge-{{ action.type }}">{{ action.type }}</span></td>
+            <td><span class="badge badge-{{ action.statut }}">{{ action.statut }}</span></td>
+            <td>{{ action.date_affichage or action.date }}</td>
+            <td>{{ action.porteur }}</td>
+            <td>{{ action.annee }}</td>
+            <td>
+                <div class="actions-cell">
+                    <a class="btn-icon" href="{{ url_for('admin_action_edit', action_id=action.id) }}">Modifier</a>
+                    <form action="{{ url_for('admin_action_delete', action_id=action.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Supprimer cette action ?');">
+                        <button type="submit" class="btn-icon delete">Supprimer</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state" data-reveal>
+    <div class="icon">📋</div>
+    <p>Aucune action pour le moment.</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}" style="margin-top: 16px;">Créer la première action</a>
+</div>
+{% endif %}
+
+<h2 style="margin-top: 48px; margin-bottom: 16px;">Axes d'action (non modifiables ici)</h2>
+<table class="admin-table" data-reveal>
+    <thead>
+        <tr>
+            <th>N°</th>
+            <th>Titre</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for axe in axes %}
+        <tr>
+            <td>{{ axe.numero }}</td>
+            <td>{{ axe.titre }}</td>
+            <td style="max-width: 400px; color: var(--muted);">{{ axe.description }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
