@@ -1,18 +1,18 @@
 <header class="site-header">
     <a class="brand" href="{{ url_for('index') }}" aria-label="Entr’AideS, accueil">
-        <span class="brand-name"
-            >Entr<span class="brand-mark">’</span>AideS</span
-        >
-        <span class="brand-caption"
-            >PAIR-AIDANCE <span>•</span> PARTAGE <span>•</span> POUVOIR
-            D’AGIR</span
-        >
+        <span class="brand-name">Entr<span class="brand-mark">’</span>AideS</span>
+        <span class="brand-caption">PAIR-AIDANCE <span>•</span> PARTAGE <span>•</span> POUVOIR D’AGIR</span>
     </a>
     <nav aria-label="Navigation principale">
-        <a href="{{ url_for('pair_aidance') }}" {% if current_page == 'pair_aidance' %}aria-current="page"{% endif %}>La pair-aidance</a>
-        <a href="{{ url_for('actions') }}" {% if current_page == 'actions' %}aria-current="page"{% endif %}>Nos actions</a>
-        <a href="{{ url_for('actualites') }}" {% if current_page == 'actualites' %}aria-current="page"{% endif %}>Actualités</a>
-        <a href="{{ url_for('association') }}" {% if current_page == 'association' %}aria-current="page"{% endif %}>L'association</a>
-        <a class="nav-cta" href="{{ url_for('rejoindre') }}" {% if current_page == 'rejoindre' %}aria-current="page"{% endif %}>Nous rejoindre</a>
+        <a href="{{ url_for('pair_aidance') }}" {% if current_page=='pair_aidance' %}aria-current="page" {% endif %}>La
+            pair-aidance</a>
+        <a href="{{ url_for('actions') }}" {% if current_page=='actions' %}aria-current="page" {% endif %}>Nos
+            actions</a>
+        <a href="{{ url_for('actualites') }}" {% if current_page=='actualites' %}aria-current="page" {% endif
+            %}>Actualités</a>
+        <a href="{{ url_for('association') }}" {% if current_page=='association' %}aria-current="page" {% endif
+            %}>L'association</a>
+        <a class="nav-cta" href="{{ url_for('rejoindre') }}" {% if current_page=='rejoindre' %}aria-current="page" {%
+            endif %}>Nous rejoindre</a>
     </nav>
 </header>
