@@ -38,17 +38,17 @@
 - Source : `database/temoignages.json` chargé dynamiquement via `main.py`
 - **Action** : ✅ Terminé (commit à venir)
 
-### 3. Page Actions — Schéma données incomplet (P0) ❌ **NON FAIT**
-| Champ requis | Cahier des charges | Actuel JSON (v1.0) |
+### 3. Page Actions — Schéma données incomplet (P0) ✅ **FAIT**
+| Champ requis | Cahier des charges | Actuel JSON (v2.0) |
 | ------------ | ------------------ | ------------------ |
-| Partenaires par action | "partenaires" | ❌ |
-| Photos par action | "photos" | ❌ |
-| Document/affiche associé | "document/affiche associé" | ❌ |
-| Distinction porteur | "ne pas attribuer à Entr'AideS les actions portées uniquement par Action Santé" | ❌ |
-| Type action | "evenement \| projet \| atelier \| intervention \| sensibilisation" | ❌ |
-| Statut | "a_venir \| en_cours \| realisee \| archivee" | ❌ (seul `prochaines_actions` a un `statut` texte libre) |
-| Tags | Mots-clés pour filtrage | ❌ |
-| **Action** | Étendre `database/actions.json` v2.0 avec nouveaux champs (voir [schéma proposé](#schéma-de-données-étendu-proposé)) |
+| Partenaires par action | "partenaires" | ✅ `partenaires: []` |
+| Photos par action | "photos" | ✅ `images: []` |
+| Document/affiche associé | "document/affiche associé" | ✅ `documents: []` |
+| Distinction porteur | "ne pas attribuer à Entr'AideS les actions portées uniquement par Action Santé" | ✅ `porteur` + note si ≠ Entr'AideS |
+| Type action | "evenement \| projet \| atelier \| intervention \| sensibilisation" | ✅ `type` enum |
+| Statut | "a_venir \| en_cours \| realisee \| archivee" | ✅ `statut` enum |
+| Tags | Mots-clés pour filtrage | ✅ `tags: []` |
+| **Action** | ✅ Terminé : `database/actions.json` v2.0 déployé, API unifiée `/api/actions`, filtres JS (type, statut, année), grille actions détaillées |
 
 ### 4. Page Actualités — Système "à venir → réalisé" (P0) ❌ **NON FAIT**
 - Cahier : "Système simple permettant de passer ensuite une action de « à venir » vers « actions réalisées » sans recréer toute la page"
@@ -184,8 +184,8 @@
 
 | Priorité | Fichier(s) | Description | Estimation | État |
 | -------- | ---------- | ----------- | ---------- | ---- |
-| **P0** | `database/actions.json` | Étendre schéma v2.0 : `partenaires`, `images`, `documents`, `porteur`, `statut`, `type`, `tags` | 30 min | ❌ |
-| **P0** | `static/actions.html` | Adapter rendu pour nouveaux champs + filtres par type/année/statut | 1h | ❌ |
+| **P0** | `database/actions.json` | Étendre schéma v2.0 : `partenaires`, `images`, `documents`, `porteur`, `statut`, `type`, `tags` | 30 min | ✅ |
+| **P0** | `static/actions.html` | Adapter rendu pour nouveaux champs + filtres par type/année/statut | 1h | ✅ |
 | **P0** | `static/actualites.html` | Rendre dynamique via API + bouton "basculer en réalisé" (JS simple) | 1h | ❌ |
 | **P1** | `static/index.html` | Ajouter 2 CTA manquants + mention intérêt général | 30 min | ✅ |
 | **P1** | `static/pair-aidance.html` | Ajouter section témoignages (structure JSON + rendu) | 1h | ✅ |
@@ -218,8 +218,8 @@
 ## Checklist validation finale (avant livraison)
 
 ### ✅ DÉJÀ VALIDÉ
-- [x] API REST `/api/actions` unifiée fonctionnelle + `database/actions.json` v1.0
-- [x] Rendu dynamique `actions.html` (axes, timeline, prochaines actions)
+- [x] API REST `/api/actions` unifiée fonctionnelle + `database/actions.json` v2.0
+- [x] Rendu dynamique `actions.html` (axes, grille actions détaillées avec filtres type/statut/année, timeline, prochaines actions)
 - [x] Navigation cohérente + `aria-current="page"`
 - [x] Scroll-reveal animations (IntersectionObserver)
 - [x] RGPD / Mentions légales complètes
@@ -232,8 +232,8 @@
 - [x] Sécurité formulaires (Formspree honeypot, pas de trackers)
 
 ### ❌ À FAIRE
-- [ ] Schéma JSON v2.0 déployé + API filtrantes
-- [ ] `actions.html` : filtres année/type/statut fonctionnels
+- [x] Schéma JSON v2.0 déployé + API filtrantes
+- [x] `actions.html` : filtres année/type/statut fonctionnels
 - [ ] `actualites.html` : dynamique + bouton basculement statut
 - [x] `index.html` : 4 CTA + mention intérêt général
 - [x] `pair-aidance.html` : section témoignages

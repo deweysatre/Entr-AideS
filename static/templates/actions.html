@@ -64,8 +64,39 @@
             </p>
         </div>
 
-        <div class="timeline" id="timeline" data-reveal>
-            <!-- La timeline sera injectée ici via JavaScript -->
+        <!-- Filtres -->
+        <div class="actions-filters" data-reveal>
+            <div class="filter-group">
+                <label for="filter-type" class="filter-label">Type :</label>
+                <select id="filter-type" class="filter-select">
+                    <option value="">Tous les types</option>
+                    <option value="evenement">Événement</option>
+                    <option value="projet">Projet</option>
+                    <option value="atelier">Atelier</option>
+                    <option value="intervention">Intervention</option>
+                    <option value="sensibilisation">Sensibilisation</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-statut" class="filter-label">Statut :</label>
+                <select id="filter-statut" class="filter-select">
+                    <option value="">Tous les statuts</option>
+                    <option value="a_venir">À venir</option>
+                    <option value="en_cours">En cours</option>
+                    <option value="realisee">Réalisée</option>
+                    <option value="archivee">Archivée</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-annee" class="filter-label">Année :</label>
+                <select id="filter-annee" class="filter-select">
+                    <option value="">Toutes les années</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions-grid" id="actions-grid" data-reveal>
+            <!-- Les actions détaillées seront injectées ici via JavaScript -->
         </div>
 
         <div class="recent-actions" id="recent-actions" data-reveal>
@@ -101,12 +132,47 @@
     // Configuration de l'API
     const API_BASE = "{{ url_for('get_actions') }}";
 
+    // État global pour les filtres
+    let allActions = [];
+    let currentFilters = { type: '', statut: '', annee: '' };
+
     // Fonction pour échapper le HTML
     function escapeHtml(text) {
         const div = document.createElement("div");
         div.textContent = text;
         return div.innerHTML;
     }
+
+    // Icônes pour les types d'action
+    const typeIcons = {
+        'evenement': 'calendar',
+        'projet': 'folder',
+        'atelier': 'comments',
+        'intervention': 'user-tie',
+        'sensibilisation': 'bullhorn'
+    };
+
+    const typeLabels = {
+        'evenement': 'Événement',
+        'projet': 'Projet',
+        'atelier': 'Atelier',
+        'intervention': 'Intervention',
+        'sensibilisation': 'Sensibilisation'
+    };
+
+    const statutLabels = {
+        'a_venir': 'À venir',
+        'en_cours': 'En cours',
+        'realisee': 'Réalisée',
+        'archivee': 'Archivée'
+    };
+
+    const statutColors = {
+        'a_venir': 'var(--blue)',
+        'en_cours': 'var(--yellow)',
+        'realisee': 'var(--green)',
+        'archivee': 'var(--muted)'
+    };
 
     // Rendu des axes d'action
     function renderAxesAction(axes) {
@@ -130,35 +196,76 @@
         grid.innerHTML = html;
     }
 
-    // Rendu de la timeline
-    function renderTimeline(timeline) {
-        const container = document.getElementById("timeline");
+    // Rendu des actions détaillées (nouvelle grille avec filtres)
+    function renderActionsGrid(actions) {
+        const container = document.getElementById("actions-grid");
         if (!container) return;
 
-        container.innerHTML = timeline
+        // Filtrer selon les filtres actuels
+        const filtered = actions.filter(action => {
+            if (currentFilters.type && action.type !== currentFilters.type) return false;
+            if (currentFilters.statut && action.statut !== currentFilters.statut) return false;
+            if (currentFilters.annee && action.annee !== parseInt(currentFilters.annee)) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="no-results" style="text-align: center; padding: 3rem; color: var(--muted);">Aucune action ne correspond aux filtres sélectionnés.</div>';
+            return;
+        }
+
+        const html = filtered
             .map(
-                (yearData, yearIndex) => `
-                    <article class="timeline-year" style="transition-delay: ${yearIndex * 150}ms">
-                        <h3>${escapeHtml(yearData.annee)}</h3>
-                        <ul class="timeline-items">
-                            ${yearData.actions
-                                .map(
-                                    (action) => `
-                                <li>
-                                    <time>${escapeHtml(action.date)}</time>
-                                    <div>
-                                        <strong>${escapeHtml(action.titre)}</strong>
-                                        ${action.lieu ? ` — ${escapeHtml(action.lieu)}` : ""}
-                                    </div>
-                                </li>
-                            `,
-                                )
-                                .join("")}
-                        </ul>
+                (action, index) => `
+                    <article class="action-detail-card" data-reveal style="transition-delay: ${index * 80}ms">
+                        <div class="action-card-header">
+                            <span class="action-type-badge" style="background: ${statutColors[action.statut] || 'var(--blue)'}; color: ${action.statut === 'en_cours' ? '#173A16' : 'white'};">
+                                ${escapeHtml(statutLabels[action.statut] || action.statut)}
+                            </span>
+                            <span class="action-type-label">${escapeHtml(typeLabels[action.type] || action.type)}</span>
+                        </div>
+                        <h3>${escapeHtml(action.titre)}</h3>
+                        <p class="action-date">
+                            <time datetime="${escapeHtml(action.date)}">${escapeHtml(action.date_affichage)}</time>
+                            ${action.lieu ? ` — ${escapeHtml(action.lieu)}` : ''}
+                        </p>
+                        <p class="action-description">${escapeHtml(action.description_courte)}</p>
+                        ${action.porteur && action.porteur !== 'EntraideS' ? `
+                            <p class="action-porteur">
+                                <strong>Porteur :</strong> ${escapeHtml(action.porteur)}
+                                ${action.porteur !== 'EntraideS' ? '<span class="porteur-note">(action non portée par Entr\'AideS)</span>' : ''}
+                            </p>
+                        ` : ''}
+                        ${action.partenaires && action.partenaires.length > 0 ? `
+                            <div class="action-partenaires">
+                                <strong>Partenaires :</strong>
+                                <span>${action.partenaires.map(p => escapeHtml(p)).join(', ')}</span>
+                            </div>
+                        ` : ''}
+                        ${action.tags && action.tags.length > 0 ? `
+                            <div class="action-tags">
+                                ${action.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        ${action.documents && action.documents.length > 0 ? `
+                            <div class="action-documents">
+                                <strong>Documents :</strong>
+                                <ul>
+                                    ${action.documents.map(doc => `
+                                        <li>
+                                            <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">
+                                                ${escapeHtml(doc.titre)} (${escapeHtml(doc.type)}, ${escapeHtml(doc.taille)})
+                                            </a>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
                     </article>
                 `,
             )
             .join("");
+        container.innerHTML = html;
     }
 
     // Rendu des prochaines actions
@@ -181,11 +288,42 @@
         container.innerHTML = heading.outerHTML + itemsHtml;
     }
 
+    // Initialisation des filtres
+    function initFilters(actions) {
+        const filterAnnee = document.getElementById('filter-annee');
+        if (!filterAnnee) return;
+
+        // Extraire les années uniques
+        const annees = [...new Set(actions.map(a => a.annee))].sort((a, b) => b - a);
+        annees.forEach(annee => {
+            const option = document.createElement('option');
+            option.value = annee;
+            option.textContent = annee;
+            filterAnnee.appendChild(option);
+        });
+
+        // Event listeners pour les filtres
+        document.getElementById('filter-type').addEventListener('change', (e) => {
+            currentFilters.type = e.target.value;
+            renderActionsGrid(allActions);
+        });
+
+        document.getElementById('filter-statut').addEventListener('change', (e) => {
+            currentFilters.statut = e.target.value;
+            renderActionsGrid(allActions);
+        });
+
+        document.getElementById('filter-annee').addEventListener('change', (e) => {
+            currentFilters.annee = e.target.value;
+            renderActionsGrid(allActions);
+        });
+    }
+
     // Affichage d'erreur
     function showError(containerId, message) {
         const container = document.getElementById(containerId);
         if (container) {
-            container.innerHTML = `<div class="error-message" style="text-align: center; padding: 2rem; color: var(--color-muted);">${escapeHtml(message)}</div>`;
+            container.innerHTML = `<div class="error-message" style="text-align: center; padding: 2rem; color: var(--muted);">${escapeHtml(message)}</div>`;
         }
     }
 
@@ -216,10 +354,12 @@
                 );
             }
 
-            if (data.timeline) {
-                renderTimeline(data.timeline);
+            if (data.actions) {
+                allActions = data.actions;
+                initFilters(data.actions);
+                renderActionsGrid(data.actions);
             } else {
-                showError("timeline", "Timeline non disponible");
+                showError("actions-grid", "Actions détaillées non disponibles");
             }
 
             if (data.prochaines_actions) {
@@ -268,7 +408,7 @@
                 "action-grid",
                 "Impossible de charger les axes d'action",
             );
-            showError("timeline", "Impossible de charger la timeline");
+            showError("actions-grid", "Impossible de charger les actions détaillées");
             showError(
                 "recent-actions",
                 "Impossible de charger les prochaines actions",
