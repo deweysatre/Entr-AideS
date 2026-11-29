@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% set current_page = 'actions' %}
+
+{% block meta %}
+<meta name="description" content="Découvrez les actions d'Entr'AideS : sensibilisation, inclusion, ateliers de partage, pair-aidance, accompagnement, co-construction, transmission et soutien à l'espoir. Association de pair-aidance dans les Pyrénées-Orientales." />
+{% endblock %}
+
+{% block title %}Nos actions — Entr'AideS{% endblock %}
+
+{% block content %}
+<section class="hero page-width" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">
+            <span class="eyebrow-dot"></span> Ensemble, sur le
+            territoire
+        </p>
+        <h1 id="hero-title">
+            Faire une place<br /><span>à chacun.</span>
+        </h1>
+        <p class="hero-intro">
+            Des rencontres et des projets pour apprendre les uns des
+            autres et faire évoluer les regards. 8 axes d'action
+            pour une même ambition : partir des expériences vécues,
+            créer du lien et favoriser le pouvoir d'agir.
+        </p>
+    </div>
+    <figure class="hero-visual">
+        <img
+            src="{{ url_for('static', filename='assets/images/action-groupe.jpg') }}"
+            alt="Des membres d'Entr'AideS réunis lors d'une action autour de la pair-aidance"
+        />
+        <figcaption>
+            <span class="caption-dot"></span> Partager son vécu,
+            ouvrir de nouveaux possibles
+        </figcaption>
+    </figure>
+    <div class="hero-spark" aria-hidden="true"></div>
+</section>
+
+<section class="section page-width" aria-labelledby="axes-title">
+    <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">Nos 8 axes d'action</p>
+        <h2 id="axes-title">
+            Ce qui guide<br /><span>nos pas.</span>
+        </h2>
+    </div>
+    <div class="action-grid" id="action-grid">
+        <!-- Les cartes d'action seront injectées ici via JavaScript -->
+    </div>
+</section>
+
+<section class="actions-section" aria-labelledby="realisations-title">
+    <div class="page-width">
+        <div class="section-topline">
+            <div data-reveal="left">
+                <p class="eyebrow">Réalisations</p>
+                <h2 id="realisations-title">
+                    La pair-aidance<br /><span>en action</span>
+                </h2>
+            </div>
+            <p class="section-lead">
+                Une chronologie de nos actions menées depuis la
+                création de l'association en 2022.
+            </p>
+        </div>
+
+        <div class="timeline" id="timeline" data-reveal>
+            <!-- La timeline sera injectée ici via JavaScript -->
+        </div>
+
+        <div class="recent-actions" id="recent-actions" data-reveal>
+            <div class="recent-heading">
+                <p class="eyebrow">À venir</p>
+                <h3>Prochaines actions</h3>
+            </div>
+            <!-- Les prochaines actions seront injectées ici via JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="join-section" aria-labelledby="cta-title">
+    <div class="page-width join-inner">
+        <div data-reveal="left">
+            <p class="eyebrow">Envie de participer ?</p>
+            <h2 id="cta-title">Rejoindre<br />l'aventure</h2>
+            <p>
+                Bénévole, participant, partenaire : chaque
+                contribution compte pour faire vivre la pair-aidance
+                sur le territoire.
+            </p>
+        </div>
+        <a class="button button-light" data-reveal="right" href="{{ url_for('rejoindre') }}">
+            Nous rejoindre <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Configuration de l'API
+    const API_BASE = "{{ url_for('get_actions') }}";
+
+    // Fonction pour échapper le HTML
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Rendu des axes d'action
+    function renderAxesAction(axes) {
+        const grid = document.getElementById("action-grid");
+        if (!grid) {
+            console.error("action-grid element not found!");
+            return;
+        }
+
+        const html = axes
+            .map(
+                (axe, index) => `
+                    <article class="action-card" data-reveal style="transition-delay: ${index * 100}ms">
+                        <span class="card-number">${escapeHtml(axe.numero)}</span>
+                        <h3>${escapeHtml(axe.titre)}</h3>
+                        <p>${escapeHtml(axe.description)}</p>
+                    </article>
+                `,
+            )
+            .join("");
+        grid.innerHTML = html;
+    }
+
+    // Rendu de la timeline
+    function renderTimeline(timeline) {
+        const container = document.getElementById("timeline");
+        if (!container) return;
+
+        container.innerHTML = timeline
+            .map(
+                (yearData, yearIndex) => `
+                    <article class="timeline-year" style="transition-delay: ${yearIndex * 150}ms">
+                        <h3>${escapeHtml(yearData.annee)}</h3>
+                        <ul class="timeline-items">
+                            ${yearData.actions
+                                .map(
+                                    (action) => `
+                                <li>
+                                    <time>${escapeHtml(action.date)}</time>
+                                    <div>
+                                        <strong>${escapeHtml(action.titre)}</strong>
+                                        ${action.lieu ? ` — ${escapeHtml(action.lieu)}` : ""}
+                                    </div>
+                                </li>
+                            `,
+                                )
+                                .join("")}
+                        </ul>
+                    </article>
+                `,
+            )
+            .join("");
+    }
+
+    // Rendu des prochaines actions
+    function renderProchainesActions(actions) {
+        const container = document.getElementById("recent-actions");
+        if (!container) return;
+
+        const heading = container.querySelector(".recent-heading");
+        const itemsHtml = actions
+            .map(
+                (action, index) => `
+                    <div class="recent-item" style="transition-delay: ${index * 100}ms">
+                        <span class="recent-date">${escapeHtml(action.date)}</span>
+                        <p>${escapeHtml(action.titre)} <span>· ${escapeHtml(action.statut)}</span></p>
+                    </div>
+                `,
+            )
+            .join("");
+
+        container.innerHTML = heading.outerHTML + itemsHtml;
+    }
+
+    // Affichage d'erreur
+    function showError(containerId, message) {
+        const container = document.getElementById(containerId);
+        if (container) {
+            container.innerHTML = `<div class="error-message" style="text-align: center; padding: 2rem; color: var(--color-muted);">${escapeHtml(message)}</div>`;
+        }
+    }
+
+    // Chargement de toutes les données
+    async function loadActions() {
+        try {
+            const response = await fetch(API_BASE, {
+                credentials: "same-origin",
+            });
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(
+                    "Erreur chargement actions: " +
+                        response.status +
+                        " - " +
+                        text,
+                );
+            }
+            const data = await response.json();
+
+            // Extraire et rendre chaque section
+            if (data.axes_action) {
+                renderAxesAction(data.axes_action);
+            } else {
+                showError(
+                    "action-grid",
+                    "Axes d'action non disponibles",
+                );
+            }
+
+            if (data.timeline) {
+                renderTimeline(data.timeline);
+            } else {
+                showError("timeline", "Timeline non disponible");
+            }
+
+            if (data.prochaines_actions) {
+                renderProchainesActions(data.prochaines_actions);
+            } else {
+                showError(
+                    "recent-actions",
+                    "Prochaines actions non disponibles",
+                );
+            }
+
+            // Ré-observer les nouveaux éléments pour scroll-reveal
+            const newTargets = document.querySelectorAll(
+                "[data-reveal]:not(.is-visible)",
+            );
+            if (
+                newTargets.length > 0 &&
+                "IntersectionObserver" in window
+            ) {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add(
+                                    "is-visible",
+                                );
+                            }
+                        });
+                    },
+                    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+                );
+                newTargets.forEach((target) =>
+                    observer.observe(target),
+                );
+            } else {
+                newTargets.forEach((target) =>
+                    target.classList.add("is-visible"),
+                );
+            }
+        } catch (error) {
+            console.error(
+                "Erreur lors du chargement des actions:",
+                error,
+            );
+            showError(
+                "action-grid",
+                "Impossible de charger les axes d'action",
+            );
+            showError("timeline", "Impossible de charger la timeline");
+            showError(
+                "recent-actions",
+                "Impossible de charger les prochaines actions",
+            );
+        }
+    }
+
+    // Initialisation au chargement de la page
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadActions);
+    } else {
+        loadActions();
+    }
+</script>
+{% endblock %}

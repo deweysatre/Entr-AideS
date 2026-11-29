@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% set current_page = 'association' %}
+
+{% block meta %}
+<meta name="description" content="Qui sommes-nous ? Entr'AideS, association de pair-aidance née en 2022 dans les Pyrénées-Orientales. Découvrez notre bureau, nos membres d'honneur, notre histoire et nos valeurs." />
+{% endblock %}
+
+{% block title %}L'association — Entr'AideS{% endblock %}
+
+{% block content %}
+<section class="hero page-width" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">
+            <span class="eyebrow-dot"></span> Qui sommes-nous ?
+        </p>
+        <h1 id="hero-title">
+            Une association<br /><span>née de l'expérience.</span>
+        </h1>
+        <p class="hero-intro">
+            Créée en 2022 dans les Pyrénées-Orientales, Entr'AideS
+            est née de rencontres entre des personnes concernées et
+            des professionnels, autour d'une conviction :
+            l'expérience vécue peut devenir une ressource pour les
+            autres.
+        </p>
+        <p class="hero-note" style="margin-top: 30px; font-style: italic; color: var(--green); font-weight: 600;">
+            « Nos expériences peuvent devenir des ressources pour
+            les autres. »
+        </p>
+    </div>
+    <figure class="hero-visual">
+        <img
+            src="{{ url_for('static', filename='assets/images/action-groupe.jpg') }}"
+            alt="Photo de groupe des membres d'Entr'AideS"
+        />
+        <figcaption>
+            <span class="caption-dot"></span> Le bureau et les
+            membres d'Entr'AideS
+        </figcaption>
+    </figure>
+    <div class="hero-spark" aria-hidden="true"></div>
+</section>
+
+<section class="section page-width" aria-labelledby="raison-title">
+    <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">Notre raison d'être</p>
+        <h2 id="raison-title">
+            Agir pour<br /><span>l'inclusion de tous.</span>
+        </h2>
+    </div>
+    <div data-reveal="right">
+        <p class="large-copy">
+            Entr'AideS agit pour développer et faire connaître la
+            pair-aidance, créer du lien et favoriser l'inclusion des
+            personnes en situation de handicap, des personnes vivant
+            avec une maladie et de leurs proches aidants.
+        </p>
+        <p>
+            L'association souhaite permettre à chacun de trouver sa
+            place, de valoriser ses compétences et de participer
+            selon ses envies, ses besoins et ses possibilités.
+        </p>
+
+        <div class="notice" style="margin-top: 30px">
+            <span class="notice-icon" aria-hidden="true">+</span>
+            <p>
+                <strong>Une association ouverte à tous.</strong> Il
+                n'est pas nécessaire de se reconnaître immédiatement
+                comme pair-aidant pour pousser la porte
+                d'Entr'AideS. On peut venir pour rencontrer,
+                échanger, participer à une action, partager une
+                expérience… et parfois découvrir progressivement que
+                son propre parcours peut aussi devenir une ressource
+                pour d'autres.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="values-strip" aria-label="Nos valeurs" style="margin-top: 40px">
+    <div class="page-width values-inner" data-reveal>
+        <span>PAIR-AIDANCE</span><i aria-hidden="true"></i>
+        <span>PARTAGE</span><i aria-hidden="true"></i>
+        <span>INCLUSION</span><i aria-hidden="true"></i>
+        <span>POUVOIR D'AGIR</span>
+    </div>
+</div>
+
+<section class="section page-width" aria-labelledby="bureau-title">
+    <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">Gouvernance</p>
+        <h2 id="bureau-title">Notre<br /><span>bureau</span></h2>
+    </div>
+
+    <div class="action-grid" style="margin-top: 30px">
+        <article class="action-card bureau-card" data-reveal>
+            <div class="bureau-photo" aria-hidden="true"></div>
+            <h3>Mathilde ROUX</h3>
+            <p class="bureau-role">Présidente</p>
+            <p>
+                Élus lors de l'Assemblée Générale Extraordinaire du
+                30 septembre 2026.
+            </p>
+        </article>
+
+        <article class="action-card bureau-card" data-reveal>
+            <div class="bureau-photo" aria-hidden="true"></div>
+            <h3>Blandine LEFRANCOIS</h3>
+            <p class="bureau-role">Secrétaire</p>
+            <p>
+                Élus lors de l'Assemblée Générale Extraordinaire du
+                30 septembre 2026.
+            </p>
+        </article>
+
+        <article class="action-card bureau-card" data-reveal>
+            <div class="bureau-photo" aria-hidden="true"></div>
+            <h3>Ghyslaine BOIVIN</h3>
+            <p class="bureau-role">Trésorière</p>
+            <p>
+                Élus lors de l'Assemblée Générale Extraordinaire du
+                30 septembre 2026.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="section page-width" aria-labelledby="honneur-title">
+    <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">Reconnaissance</p>
+        <h2 id="honneur-title">
+            Nos membres<br /><span>d'honneur</span>
+        </h2>
+    </div>
+
+    <div class="action-grid">
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Fatima KENNANE</h3>
+            <p>
+                Présidente d'Entr'AideS pendant trois ans, elle a
+                accompagné le développement de l'association et de
+                ses actions.
+            </p>
+        </article>
+
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Julie FOURNIER</h3>
+            <p>
+                Membre fondatrice d'Entr'AideS. Ergothérapeute à
+                Comète lors de la création de l'association, elle
+                s'est particulièrement investie dans la coordination
+                et les actions de terrain. Présidente d'Action
+                Santé.
+            </p>
+        </article>
+
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Philippe SIRE</h3>
+            <p>
+                Parmi les premiers membres d'Entr'AideS, il a
+                partagé son expérience du monde associatif,
+                notamment acquise auprès de l'APF et de
+                l'AFM-Téléthon, et Représentant des Usagers.
+            </p>
+        </article>
+
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Carine DELPORTE</h3>
+            <p>
+                Membre du premier bureau d'Entr'AideS, titulaire du
+                DU Partenariat Patient-Soignant, membre de SED'OCC
+                France et Représentante des Usagers, elle poursuit
+                son engagement associatif.
+            </p>
+        </article>
+
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Ivan POMMET</h3>
+            <p>
+                Parmi les premiers membres d'Entr'AideS, il s'est
+                notamment impliqué dans la réflexion et la
+                conception de solutions lors de Hackathons. Il
+                exerce aujourd'hui comme Orthoprothésiste.
+            </p>
+        </article>
+
+        <article class="action-card honneur-card" data-reveal>
+            <h3>Fabien ROCA</h3>
+            <p>
+                Membre fondateur d'Entr'AideS et enseignant, il a
+                mis ses compétences au service de l'association,
+                notamment pour la création de son premier site
+                internet. Il est un des initiateurs des Hackathons.
+                Vice-président d'Action Santé et membre actif de
+                Mobilab66.
+            </p>
+        </article>
+    </div>
+
+    <p style="margin-top: 30px; font-size: 13px; color: var(--muted); text-align: center;">
+        <em>Liste et formulations à valider par le bureau avant publication.</em>
+    </p>
+</section>
+
+<section class="join-section" aria-labelledby="cta-title">
+    <div class="page-width join-inner">
+        <div data-reveal="left">
+            <p class="eyebrow">Envie de nous rencontrer ?</p>
+            <h2 id="cta-title">
+                Pousser la porte<br />d'Entr'AideS
+            </h2>
+            <p>
+                Que vous soyez concerné, proche, professionnel ou
+                simplement curieux : vous êtes les bienvenus.
+            </p>
+        </div>
+        <a class="button button-light" data-reveal="right" href="{{ url_for('rejoindre') }}">
+            Nous rejoindre <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>
+{% endblock %}
