@@ -25,15 +25,30 @@
         </p>
         <div class="hero-actions">
             <a class="button button-blue" href="{{ url_for('pair_aidance') }}">
-                Découvrir la pair-aidance
+                Comprendre la pair-aidance
                 <span aria-hidden="true">→</span>
             </a>
-            <a class="text-link" href="{{ url_for('actions') }}">Voir nos actions</a>
+            <a class="button button-outline" href="{{ url_for('actions') }}">
+                Nos actions
+                <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-outline" href="{{ url_for('rejoindre') }}">
+                Nous rejoindre
+                <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-outline" href="{{ url_for('rejoindre') }}#soutenir">
+                Nous soutenir
+                <span aria-hidden="true">→</span>
+            </a>
         </div>
         <p class="hero-note">
             Une association ouverte aux personnes concernées, aux
             proches, aux aidants et à toutes celles et ceux qui
             souhaitent agir ensemble.
+        </p>
+        <p class="hero-legal">
+            Entr’AideS est une association <strong>d'intérêt général</strong> habilitée à délivrer des reçus fiscaux.
+            <a href="{{ url_for('rejoindre') }}#soutenir">En savoir plus sur le soutien & les déductions fiscales →</a>
         </p>
     </div>
     <figure class="hero-visual">

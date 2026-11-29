@@ -25,12 +25,12 @@
 
 ## ❌ MANQUANT / À MODIFIER
 
-### 1. Page Accueil — CTA manquants (P1) ❌ **NON FAIT**
+### 1. Page Accueil — CTA manquants (P1) ✅ **FAIT**
 | Cahier des charges | Actuel |
 | ------------------ | ------ |
-| 4 accès immédiats : Comprendre / Nos actions / Nous rejoindre / **Nous soutenir** | 2 boutons seulement ("Découvrir la pair-aidance", "Voir nos actions") |
-| Mention "caractère d'intérêt général" formulation juridique | Absent |
-| **Action** | Ajouter 2 CTA + mention intérêt général avec lien vers `rejoindre.html#soutenir` |
+| 4 accès immédiats : Comprendre / Nos actions / Nous rejoindre / **Nous soutenir** | 4 boutons : "Comprendre la pair-aidance", "Nos actions", "Nous rejoindre", "Nous soutenir" |
+| Mention "caractère d'intérêt général" formulation juridique | Présent : "Entr'AideS est une association **d'intérêt général** habilitée à délivrer des reçus fiscaux" + lien vers `rejoindre.html#soutenir` |
+| **Action** | ✅ Terminé (commit 1751c30) |
 
 ### 2. Page Pair-Aidance — Témoignages (P1) ❌ **NON FAIT**
 - Cahier : "Possibilité d'intégrer des témoignages courts de pairs-aidants, participants ou partenaires"
@@ -186,7 +186,7 @@
 | **P0** | `database/actions.json` | Étendre schéma v2.0 : `partenaires`, `images`, `documents`, `porteur`, `statut`, `type`, `tags` | 30 min | ❌ |
 | **P0** | `static/actions.html` | Adapter rendu pour nouveaux champs + filtres par type/année/statut | 1h | ❌ |
 | **P0** | `static/actualites.html` | Rendre dynamique via API + bouton "basculer en réalisé" (JS simple) | 1h | ❌ |
-| **P1** | `static/index.html` | Ajouter 2 CTA manquants + mention intérêt général | 30 min | ❌ |
+| **P1** | `static/index.html` | Ajouter 2 CTA manquants + mention intérêt général | 30 min | ✅ |
 | **P1** | `static/pair-aidance.html` | Ajouter section témoignages (structure JSON + rendu) | 1h | ❌ |
 | **P1** | `static/association.html` | Remplacer placeholders photos + ajouter section membres opt-in | 45 min | ❌ |
 | **P1** | `static/partenaires.html` | Intégrer vrais logos + `alt` text | 45 min | ❌ |
@@ -234,7 +234,7 @@
 - [ ] Schéma JSON v2.0 déployé + API filtrantes
 - [ ] `actions.html` : filtres année/type/statut fonctionnels
 - [ ] `actualites.html` : dynamique + bouton basculement statut
-- [ ] `index.html` : 4 CTA + mention intérêt général
+- [x] `index.html` : 4 CTA + mention intérêt général
 - [ ] `pair-aidance.html` : section témoignages
 - [ ] `association.html` : photo bureau + section membres
 - [ ] `partenaires.html` : logos réels + alt

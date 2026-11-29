@@ -271,6 +271,36 @@ h2 span {
     color: var(--deep-blue);
 }
 
+.button-outline {
+    background: transparent;
+    border: 2px solid var(--blue);
+    color: var(--deep-blue);
+}
+
+.button-outline:hover {
+    background: var(--surface-blue);
+    border-color: var(--deep-blue);
+}
+
+.hero-legal {
+    max-width: 530px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hero-legal a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hero-legal a:hover {
+    color: var(--deep-blue);
+}
+
 .text-link {
     font-weight: 700;
     text-decoration-thickness: 1px;

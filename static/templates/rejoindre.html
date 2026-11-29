@@ -2,7 +2,8 @@
 {% set current_page = 'rejoindre' %}
 
 {% block meta %}
-<meta name="description" content="Rejoindre ou soutenir Entr'AideS : adhésion, bénévolat, don, partenariat. Association d'intérêt général habilitée à délivrer des reçus fiscaux. Réduction d'impôt 66% pour les particuliers, 60% pour les entreprises." />
+<meta name="description"
+    content="Rejoindre ou soutenir Entr'AideS : adhésion, bénévolat, don, partenariat. Association d'intérêt général habilitée à délivrer des reçus fiscaux. Réduction d'impôt 66% pour les particuliers, 60% pour les entreprises." />
 {% endblock %}
 
 {% block title %}Nous rejoindre / Nous soutenir — Entr'AideS{% endblock %}
@@ -30,10 +31,8 @@
         </p>
     </div>
     <figure class="hero-visual">
-        <img
-            src="{{ url_for('static', filename='assets/images/action-groupe.jpg') }}"
-            alt="Membres d'Entr'AideS en échange"
-        />
+        <img src="{{ url_for('static', filename='assets/images/action-groupe.jpg') }}"
+            alt="Membres d'Entr'AideS en échange" />
         <figcaption>
             <span class="caption-dot"></span> RENCONTRER • ÉCHANGER
             • PARTICIPER • PROPOSER • TRANSMETTRE • S'ENGAGER
@@ -106,7 +105,7 @@
             sociale.
         </p>
 
-        <div class="action-grid" style="margin-top: 40px">
+        <div class="action-grid" style="margin-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr));">
             <article class="action-card" data-reveal>
                 <span class="card-number">💝</span>
                 <h3>À quoi servent vos dons ?</h3>
@@ -154,15 +153,19 @@
                     </div>
                 </div>
 
-                <p style="margin-top: 16px"><strong>Exemple :</strong> un don de 100 € peut ouvrir droit à une réduction d'impôt de 66 € pour un particulier éligible.</p>
+                <p style="margin-top: 16px"><strong>Exemple :</strong> un don de 100 € peut ouvrir droit à une réduction
+                    d'impôt de 66 € pour un particulier éligible.</p>
 
-                <p style="font-size: 12px; color: var(--muted);"><em>Les réductions d'impôt s'appliquent sous réserve du respect des conditions fiscales en vigueur et de l'éligibilité du don.</em></p>
+                <p style="font-size: 12px; color: var(--muted);"><em>Les réductions d'impôt s'appliquent sous réserve du
+                        respect des conditions fiscales en vigueur et de l'éligibilité du don.</em></p>
             </article>
         </div>
 
         <div style="text-align: center; margin-top: 50px" data-reveal>
-            <a class="button button-blue" href="https://www.helloasso.com/associations/entraides" target="_blank" rel="noopener">❤️ ADHÉRER OU FAIRE UN DON SUR HELLOASSO <span aria-hidden="true">→</span></a>
-            <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">Vous serez redirigé vers notre page HelloAsso sécurisée</p>
+            <a class="button button-blue" href="https://www.helloasso.com/associations/entraides" target="_blank"
+                rel="noopener">❤️ ADHÉRER OU FAIRE UN DON SUR HELLOASSO <span aria-hidden="true">→</span></a>
+            <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">Vous serez redirigé vers notre page
+                HelloAsso sécurisée</p>
         </div>
     </div>
 </section>
@@ -190,7 +193,8 @@
             <span class="notice-icon" aria-hidden="true">+</span>
             <p>
                 Contactez-nous pour échanger sur les modalités :
-                <a href="mailto:contact@entraides-asso.fr?subject=Partenariat%20%2F%20M%C3%A9c%C3%A9nat%20Entr'AideS">contact@entraides-asso.fr</a>
+                <a
+                    href="mailto:contact@entraides-asso.fr?subject=Partenariat%20%2F%20M%C3%A9c%C3%A9nat%20Entr'AideS">contact@entraides-asso.fr</a>
             </p>
         </div>
     </div>
@@ -206,7 +210,9 @@
                 vous engager ? Prenons le temps d'en parler.
             </p>
         </div>
-        <a class="button button-light" data-reveal="right" href="mailto:contact@entraides-asso.fr?subject=Entrer%20en%20contact%20avec%20Entr'AideS">Écrire à Entr'AideS <span aria-hidden="true">→</span></a>
+        <a class="button button-light" data-reveal="right"
+            href="mailto:contact@entraides-asso.fr?subject=Entrer%20en%20contact%20avec%20Entr'AideS">Écrire à
+            Entr'AideS <span aria-hidden="true">→</span></a>
     </div>
 </section>
 {% endblock %}
