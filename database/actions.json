@@ -67,7 +67,7 @@
       "description_longue": "Une journée complète d'échanges organisée avec l'USSAP et les CEMÉA pour faire connaître la pair-aidance auprès des professionnels de santé et du social, et valoriser le savoir expérientiel des personnes concernées.",
       "type": "evenement",
       "statut": "realisee",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "USSAP / CEMÉA, Perpignan",
       "partenaires": [
         "USSAP",
@@ -129,7 +129,7 @@
       "description_longue": "Troisième année consécutive que le projet HACKXION est sélectionné. Ce hackathon réunit étudiants, professionnels et personnes concernées pour co-créer des solutions innovantes autour du handicap et de l'autonomie.",
       "type": "projet",
       "statut": "en_cours",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "À définir",
       "partenaires": [
         "Université de Perpignan",
@@ -188,7 +188,7 @@
       "description_longue": "Programme d'ateliers mensuels animés par des pairs-aidants formés : gestion des émotions, communication bienveillante, connaissance de ses droits, orientation vers les ressources.",
       "type": "atelier",
       "statut": "a_venir",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "Local Entr'AideS, Perpignan",
       "partenaires": [],
       "images": [],
@@ -217,7 +217,7 @@
       "description_longue": "Deuxième édition du hackathon HACKXION, avec de nouveaux défis proposés par les partenaires et les personnes concernées.",
       "type": "projet",
       "statut": "realisee",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "Université de Perpignan",
       "partenaires": [
         "Université de Perpignan"
@@ -262,7 +262,7 @@
       "description_longue": "Lancement du projet HACKXION, hackathon innovation autour du handicap et de l'autonomie.",
       "type": "projet",
       "statut": "realisee",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "Saleilles / Toulouges",
       "partenaires": [],
       "images": [],
@@ -370,7 +370,7 @@
       "description_longue": "Course organisée pour récolter des fonds et faire connaître l'association lors de sa création.",
       "type": "evenement",
       "statut": "realisee",
-      "porteur": "EntraideS",
+      "porteur": "Entr'AideS",
       "lieu": "Perpignan",
       "partenaires": [],
       "images": [],
