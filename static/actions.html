@@ -150,9 +150,6 @@
             // Configuration de l'API
             const API_BASE = "/api/actions";
 
-            // État de chargement
-            let actionsLoaded = false;
-
             // Fonction pour échapper le HTML
             function escapeHtml(text) {
                 const div = document.createElement("div");
@@ -162,9 +159,7 @@
 
             // Rendu des axes d'action
             function renderAxesAction(axes) {
-                console.log("renderAxesAction called with:", axes);
                 const grid = document.getElementById("action-grid");
-                console.log("grid element:", grid);
                 if (!grid) {
                     console.error("action-grid element not found!");
                     return;
@@ -181,14 +176,7 @@
                 `,
                     )
                     .join("");
-                console.log("Generated HTML length:", html.length);
-                console.log("First 200 chars:", html.substring(0, 200));
                 grid.innerHTML = html;
-                console.log(
-                    "grid innerHTML set, length:",
-                    grid.innerHTML.length,
-                );
-                console.log("grid children count:", grid.children.length);
             }
 
             // Rendu de la timeline
@@ -252,57 +240,45 @@
 
             // Chargement de toutes les données
             async function loadActions() {
-                console.log("loadActions started");
-                updateStatus("loading...");
                 try {
-                    // Charger les axes d'action
-                    console.log("Fetching axes from:", `${API_BASE}/axes`);
-                    const axesResponse = await fetch(`${API_BASE}/axes`);
-                    console.log(
-                        "axesResponse status:",
-                        axesResponse.status,
-                        axesResponse.ok,
-                    );
-                    if (!axesResponse.ok)
+                    const response = await fetch(API_BASE, {
+                        credentials: "same-origin",
+                    });
+                    if (!response.ok) {
+                        const text = await response.text();
                         throw new Error(
-                            "Erreur chargement axes: " + axesResponse.status,
+                            "Erreur chargement actions: " +
+                                response.status +
+                                " - " +
+                                text,
                         );
-                    const axes = await axesResponse.json();
-                    console.log("axes data received:", axes);
-                    updateStatus("axes fetched (" + axes.length + ")");
-                    console.log("Calling renderAxesAction...");
-                    renderAxesAction(axes);
-                    console.log("renderAxesAction returned");
-                    updateStatus("axes rendered");
+                    }
+                    const data = await response.json();
 
-                    // Charger la timeline
-                    const timelineResponse = await fetch(
-                        `${API_BASE}/timeline`,
-                    );
-                    console.log(
-                        "timelineResponse status:",
-                        timelineResponse.status,
-                    );
-                    if (!timelineResponse.ok)
-                        throw new Error("Erreur chargement timeline");
-                    const timeline = await timelineResponse.json();
-                    renderTimeline(timeline);
+                    // Extraire et rendre chaque section
+                    if (data.axes_action) {
+                        renderAxesAction(data.axes_action);
+                    } else {
+                        showError(
+                            "action-grid",
+                            "Axes d'action non disponibles",
+                        );
+                    }
 
-                    // Charger les prochaines actions
-                    const prochainesResponse = await fetch(
-                        `${API_BASE}/prochaines`,
-                    );
-                    console.log(
-                        "prochainesResponse status:",
-                        prochainesResponse.status,
-                    );
-                    if (!prochainesResponse.ok)
-                        throw new Error("Erreur chargement prochaines actions");
-                    const prochaines = await prochainesResponse.json();
-                    renderProchainesActions(prochaines);
+                    if (data.timeline) {
+                        renderTimeline(data.timeline);
+                    } else {
+                        showError("timeline", "Timeline non disponible");
+                    }
 
-                    actionsLoaded = true;
-                    updateStatus("all done ✓");
+                    if (data.prochaines_actions) {
+                        renderProchainesActions(data.prochaines_actions);
+                    } else {
+                        showError(
+                            "recent-actions",
+                            "Prochaines actions non disponibles",
+                        );
+                    }
 
                     // Ré-observer les nouveaux éléments pour scroll-reveal
                     // Le script scroll-reveal original n'a pas de méthode sync(),
@@ -340,7 +316,6 @@
                         "Erreur lors du chargement des actions:",
                         error,
                     );
-                    updateStatus("ERROR: " + error.message);
                     showError(
                         "action-grid",
                         "Impossible de charger les axes d'action",

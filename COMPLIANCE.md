@@ -15,7 +15,7 @@
 | RGPD / Mentions légales     | Page complète : éditeur, hébergement, politique confidentialité, cookies, droits, accessibilité | ✅   |
 | Formulaire contact          | Formspree, champs requis, checkbox RGPD, sujets typés, `novalidate`                         | ✅   |
 | HelloAsso                   | Liens vers `helloasso.com/associations/entraides` (adhesion, don, partenariat)              | ✅   |
-| API Actions (JSON)          | `database/actions.json` + endpoints + rendu dynamique `actions.html`                        | ✅   |
+| API Actions (JSON)          | `database/actions.json` + endpoint unifié `/api/actions` + rendu dynamique `actions.html`                        | ✅   |
 | Navigation cohérente        | Header identique, lien actif `aria-current="page"`                                          | ✅   |
 | Scroll-reveal               | Animations progressives via `IntersectionObserver`                                          | ✅   |
 | SEO base                    | `meta description`, titres uniques, URLs lisibles, `lang="fr"`                              | ✅   |
@@ -168,13 +168,14 @@
 
 | Endpoint | Paramètres | Usage |
 | -------- | ---------- | ----- |
-| `GET /api/actions` | `?statut=realisee&annee=2026&type=evenement` | Filtres combinés |
+| `GET /api/actions` | `?statut=realisee&annee=2026&type=evenement` | Filtres combinés (toutes données) |
 | `GET /api/actions?statut=a_venir` | - | Page Actualités |
-| `GET /api/actions/axes` | - | Page Actions (8 axes) |
 | `GET /api/actions/:id` | - | Détail action (future page) |
 | `POST /api/actions` | Body JSON (protégé) | Admin création |
 | `PATCH /api/actions/:id` | Body JSON (protégé) | Admin MAJ (ex: `statut: "a_venir" → "realisee"`) |
 | `DELETE /api/actions/:id` | (protégé) | Admin suppression |
+
+> **Note** : Les anciens sous-endpoints `/api/actions/axes`, `/api/actions/timeline`, `/api/actions/prochaines` ont été supprimés. Toutes les données sont maintenant servies via le seul endpoint `/api/actions` (retourne `axes_action`, `timeline`, `prochaines_actions`, `meta`).
 
 ---
 
@@ -216,7 +217,7 @@
 ## Checklist validation finale (avant livraison)
 
 ### ✅ DÉJÀ VALIDÉ
-- [x] API REST `/api/actions/*` fonctionnelles + `database/actions.json` v1.0
+- [x] API REST `/api/actions` unifiée fonctionnelle + `database/actions.json` v1.0
 - [x] Rendu dynamique `actions.html` (axes, timeline, prochaines actions)
 - [x] Navigation cohérente + `aria-current="page"`
 - [x] Scroll-reveal animations (IntersectionObserver)
