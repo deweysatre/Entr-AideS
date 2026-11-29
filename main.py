@@ -3,7 +3,12 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, send_from_directory
 
-app = Flask(__name__, static_folder="static", static_url_path="/static", template_folder="templates")
+app = Flask(
+    __name__,
+    static_folder="static",
+    static_url_path="/static",
+    template_folder="static/templates",
+)
 
 # Chemin vers le fichier de données des actions
 BASE_DIR = Path(__file__).parent
