@@ -10,20 +10,6 @@ BASE_DIR = Path(__file__).parent
 ACTIONS_DB_PATH = BASE_DIR / "database" / "actions.json"
 
 
-def load_actions():
-    """Charge les actions depuis le fichier JSON."""
-    try:
-        with open(ACTIONS_DB_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {
-            "axes_action": [],
-            "timeline": [],
-            "prochaines_actions": [],
-            "meta": {"error": "Données non disponibles"}
-        }
-
-
 @app.route("/")
 def index():
     index_path = Path(app.static_folder) / "index.html"
@@ -32,32 +18,25 @@ def index():
     return "Le serveur Flask fonctionne. Placez vos fichiers dans le dossier static/."
 
 
+@app.errorhandler(404)
+def page_not_found(error):
+    return send_from_directory(app.static_folder, "404.html"), 404
+
+
 @app.route("/api/actions")
 def get_actions():
     """Renvoie la liste structurée des actions (axes, timeline, prochaines actions)."""
-    data = load_actions()
+    try:
+        with open(ACTIONS_DB_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        data = {
+            "axes_action": [],
+            "timeline": [],
+            "prochaines_actions": [],
+            "meta": {"error": "Données non disponibles"},
+        }
     return jsonify(data)
-
-
-@app.route("/api/actions/axes")
-def get_axes_action():
-    """Renvoie uniquement les 8 axes d'action."""
-    data = load_actions()
-    return jsonify(data.get("axes_action", []))
-
-
-@app.route("/api/actions/timeline")
-def get_timeline():
-    """Renvoie uniquement la timeline des actions passées."""
-    data = load_actions()
-    return jsonify(data.get("timeline", []))
-
-
-@app.route("/api/actions/prochaines")
-def get_prochaines_actions():
-    """Renvoie uniquement les prochaines actions à venir."""
-    data = load_actions()
-    return jsonify(data.get("prochaines_actions", []))
 
 
 @app.route("/<path:filename>")
