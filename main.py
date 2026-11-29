@@ -14,50 +14,34 @@ app = Flask(
 BASE_DIR = Path(__file__).parent
 ACTIONS_DB_PATH = BASE_DIR / "database" / "actions.json"
 
+# Mapping URL -> (endpoint_name, template_name)
+PAGE_TEMPLATES = {
+    "": ("index", "index"),
+    "pair-aidance": ("pair_aidance", "pair_aidance"),
+    "actions": ("actions", "actions"),
+    "actualites": ("actualites", "actualites"),
+    "association": ("association", "association"),
+    "contact": ("contact", "contact"),
+    "rejoindre": ("rejoindre", "rejoindre"),
+    "mentions-legales": ("mentions_legales", "mentions_legales"),
+    "partenaires": ("partenaires", "partenaires"),
+}
 
-@app.route("/")
-def index():
-    return render_template("index.html")
-
-
-@app.route("/pair-aidance")
-def pair_aidance():
-    return render_template("pair_aidance.html")
-
-
-@app.route("/actions")
-def actions():
-    return render_template("actions.html")
-
-
-@app.route("/actualites")
-def actualites():
-    return render_template("actualites.html")
-
-
-@app.route("/association")
-def association():
-    return render_template("association.html")
-
-
-@app.route("/contact")
-def contact():
-    return render_template("contact.html")
-
-
-@app.route("/rejoindre")
-def rejoindre():
-    return render_template("rejoindre.html")
-
-
-@app.route("/mentions-legales")
-def mentions_legales():
-    return render_template("mentions_legales.html")
-
-
-@app.route("/partenaires")
-def partenaires():
-    return render_template("partenaires.html")
+# Créer dynamiquement les routes nommées pour url_for()
+for url_path, (endpoint, template) in PAGE_TEMPLATES.items():
+    if url_path == "":
+        rule = "/"
+    else:
+        rule = f"/{url_path}"
+    
+    # Créer une fonction de vue avec le bon nom d'endpoint
+    def make_view(tmpl):
+        def view():
+            return render_template(f"{tmpl}.html")
+        view.__name__ = endpoint
+        return view
+    
+    app.add_url_rule(rule, endpoint=endpoint, view_func=make_view(template))
 
 
 @app.errorhandler(404)
