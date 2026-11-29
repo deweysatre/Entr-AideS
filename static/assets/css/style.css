@@ -558,6 +558,56 @@ h2 span {
     line-height: 1.6;
 }
 
+/* Témoignages */
+.temoignages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.temoignage-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--surface);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.temoignage-card:hover {
+    transform: translateY(-4px);
+    border-color: #C6E6A7;
+    box-shadow: 0 12px 26px rgba(14, 58, 104, 0.09);
+}
+
+.temoignage-card blockquote {
+    margin: 0;
+}
+
+.temoignage-card blockquote p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.temoignage-card footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.temoignage-card cite {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--deep-blue);
+    font-size: 14px;
+}
+
+.temoignage-contexte {
+    color: var(--muted);
+    font-size: 13px;
+}
+
 .recent-actions {
     display: grid;
     grid-template-columns: 1.15fr 1fr 1fr 1fr;
@@ -823,6 +873,10 @@ html.reveal-enabled [data-reveal].is-visible {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .temoignages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .recent-actions {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -999,6 +1053,11 @@ html.reveal-enabled [data-reveal].is-visible {
     .action-grid {
         grid-template-columns: 1fr;
         gap: 12px;
+    }
+
+    .temoignages-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .action-card {

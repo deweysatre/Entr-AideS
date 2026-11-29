@@ -32,10 +32,11 @@
 | Mention "caractère d'intérêt général" formulation juridique | Présent : "Entr'AideS est une association **d'intérêt général** habilitée à délivrer des reçus fiscaux" + lien vers `rejoindre.html#soutenir` |
 | **Action** | ✅ Terminé (commit 1751c30) |
 
-### 2. Page Pair-Aidance — Témoignages (P1) ❌ **NON FAIT**
+### 2. Page Pair-Aidance — Témoignages (P1) ✅ **FAIT**
 - Cahier : "Possibilité d'intégrer des témoignages courts de pairs-aidants, participants ou partenaires"
-- Actuel : Aucune section témoignages dans `pair-aidance.html`
-- **Action** : Ajouter section témoignages (structure JSON + rendu carousel/cartes)
+- Actuel : Section témoignages avec 4 cartes (Marie, Thomas, Sophie, Karim) dans `pair_aidance.html`
+- Source : `database/temoignages.json` chargé dynamiquement via `main.py`
+- **Action** : ✅ Terminé (commit à venir)
 
 ### 3. Page Actions — Schéma données incomplet (P0) ❌ **NON FAIT**
 | Champ requis | Cahier des charges | Actuel JSON (v1.0) |
@@ -187,7 +188,7 @@
 | **P0** | `static/actions.html` | Adapter rendu pour nouveaux champs + filtres par type/année/statut | 1h | ❌ |
 | **P0** | `static/actualites.html` | Rendre dynamique via API + bouton "basculer en réalisé" (JS simple) | 1h | ❌ |
 | **P1** | `static/index.html` | Ajouter 2 CTA manquants + mention intérêt général | 30 min | ✅ |
-| **P1** | `static/pair-aidance.html` | Ajouter section témoignages (structure JSON + rendu) | 1h | ❌ |
+| **P1** | `static/pair-aidance.html` | Ajouter section témoignages (structure JSON + rendu) | 1h | ✅ |
 | **P1** | `static/association.html` | Remplacer placeholders photos + ajouter section membres opt-in | 45 min | ❌ |
 | **P1** | `static/partenaires.html` | Intégrer vrais logos + `alt` text | 45 min | ❌ |
 | **P1** | `static/contact.html` | Ajouter téléphone si fourni | 15 min | ❌ |
@@ -235,7 +236,7 @@
 - [ ] `actions.html` : filtres année/type/statut fonctionnels
 - [ ] `actualites.html` : dynamique + bouton basculement statut
 - [x] `index.html` : 4 CTA + mention intérêt général
-- [ ] `pair-aidance.html` : section témoignages
+- [x] `pair-aidance.html` : section témoignages
 - [ ] `association.html` : photo bureau + section membres
 - [ ] `partenaires.html` : logos réels + alt
 - [ ] `rejoindre.html` : formulation fiscale vérifiée (article CGI)

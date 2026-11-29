@@ -85,6 +85,28 @@
     </div>
 </section>
 
+<section class="section page-width" aria-labelledby="temoignages-title">
+    <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">Ils en parlent</p>
+        <h2 id="temoignages-title">
+            Témoignages<br /><span>de terrain</span>
+        </h2>
+    </div>
+    <div class="temoignages-grid" data-reveal="right">
+        {% for temoignage in temoignages %}
+        <article class="temoignage-card" data-reveal>
+            <blockquote>
+                <p>"{{ temoignage.texte }}"</p>
+                <footer>
+                    <cite>— {{ temoignage.prenom }}, {{ temoignage.role }}</cite>
+                    <span class="temoignage-contexte">{{ temoignage.contexte }}</span>
+                </footer>
+            </blockquote>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
 <section class="section page-width" aria-labelledby="comprendre-title">
     <div class="section-heading" data-reveal="left">
         <p class="eyebrow">Ressources utiles</p>

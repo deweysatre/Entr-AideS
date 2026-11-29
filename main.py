@@ -10,9 +10,20 @@ app = Flask(
     template_folder="static/templates",
 )
 
-# Chemin vers le fichier de données des actions
+# Chemin vers les fichiers de données
 BASE_DIR = Path(__file__).parent
 ACTIONS_DB_PATH = BASE_DIR / "database" / "actions.json"
+TEMOIGNAGES_DB_PATH = BASE_DIR / "database" / "temoignages.json"
+
+
+def load_temoignages():
+    """Charge les témoignages depuis le fichier JSON."""
+    try:
+        with open(TEMOIGNAGES_DB_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data.get("temoignages", [])
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
 
 # Mapping URL -> (endpoint_name, template_name)
 PAGE_TEMPLATES = {
@@ -29,19 +40,18 @@ PAGE_TEMPLATES = {
 
 # Créer dynamiquement les routes nommées pour url_for()
 for url_path, (endpoint, template) in PAGE_TEMPLATES.items():
-    if url_path == "":
-        rule = "/"
-    else:
-        rule = f"/{url_path}"
-    
     # Créer une fonction de vue avec le bon nom d'endpoint
     def make_view(tmpl):
         def view():
+            # Passer les témoignages seulement pour la page pair-aidance
+            if tmpl == "pair_aidance":
+                return render_template(f"{tmpl}.html", temoignages=load_temoignages())
             return render_template(f"{tmpl}.html")
+
         view.__name__ = endpoint
         return view
-    
-    app.add_url_rule(rule, endpoint=endpoint, view_func=make_view(template))
+
+    app.add_url_rule(f"/{url_path}", endpoint=endpoint, view_func=make_view(template))
 
 
 @app.errorhandler(404)
