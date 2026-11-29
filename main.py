@@ -61,13 +61,13 @@ def save_actions(data):
     data["meta"] = data.get("meta", {})
     data["meta"]["updated_at"] = datetime.now().isoformat()
     with open(ACTIONS_DB_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=4)
 
 
 def save_temoignages(data):
     """Sauvegarde les témoignages dans le fichier JSON."""
     with open(TEMOIGNAGES_DB_PATH, "w", encoding="utf-8") as f:
-        json.dump({"temoignages": data}, f, ensure_ascii=False, indent=2)
+        json.dump({"temoignages": data}, f, ensure_ascii=False, indent=4)
 
 
 def load_actualites():
@@ -84,7 +84,7 @@ def save_actualites(data):
     """Sauvegarde les actualités dans le fichier JSON."""
     data = {"actualites": data, "meta": {"updated_at": datetime.now().isoformat()}}
     with open(ACTUALITES_DB_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=4)
 
 
 # --- Admin Auth ---
@@ -404,7 +404,9 @@ def admin_actualite_new():
         flash("Actualité créée avec succès", "success")
         return redirect(url_for("admin_actualites"))
     return render_template(
-        "admin/actualite_form.html", actualite=None, form_action=url_for("admin_actualite_new")
+        "admin/actualite_form.html",
+        actualite=None,
+        form_action=url_for("admin_actualite_new"),
     )
 
 

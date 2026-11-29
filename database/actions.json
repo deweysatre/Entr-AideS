@@ -1,407 +1,407 @@
 {
-  "axes_action": [
-    {
-      "id": 1,
-      "numero": "01",
-      "titre": "Sensibiliser",
-      "description": "Faire mieux comprendre les réalités vécues, contribuer à faire évoluer les représentations. Intervenir auprès de publics variés : scolaires, étudiants, professionnels, associations, institutions, seniors et grand public.",
-      "icone": "bullhorn"
-    },
-    {
-      "id": 2,
-      "numero": "02",
-      "titre": "Favoriser l'inclusion",
-      "description": "Agir pour que chacun trouve sa place. Créer des espaces accessibles et accueillants, lutter contre les préjugés et l'isolement, valoriser les complémentarités entre savoirs expérientiels, professionnels et académiques.",
-      "icone": "users"
-    },
-    {
-      "id": 3,
-      "numero": "03",
-      "titre": "Créer des ateliers",
-      "description": "Offrir des espaces de partage sans jugement : ateliers thématiques, groupes d'échange, temps conviviaux. Permettre l'expression des vécus, partager des outils concrets, faire émerger les compétences issues de l'expérience.",
-      "icone": "comments"
-    },
-    {
-      "id": 4,
-      "numero": "04",
-      "titre": "Développer la pair-aidance",
-      "description": "Expliquer ce qu'est la pair-aidance, valoriser la formation et la posture, soutenir les personnes qui souhaitent construire un projet, favoriser la reconnaissance des pair-aidants dans les équipes.",
-      "icone": "hands-helping"
-    },
-    {
-      "id": 5,
-      "numero": "05",
-      "titre": "Accompagner & orienter",
-      "description": "Faciliter l'accès aux ressources, accueillir la parole, informer et orienter vers les interlocuteurs adaptés, mettre en lien avec les partenaires. Ne pas se substituer aux professionnels.",
-      "icone": "compass"
-    },
-    {
-      "id": 6,
-      "numero": "06",
-      "titre": "Co-construire en réseau",
-      "description": "Développer des projets avec les acteurs du territoire, participer à des dynamiques inter-associatives, concevoir des outils avec les personnes concernées. Faire « avec » plutôt que « pour ».",
-      "icone": "network"
-    },
-    {
-      "id": 7,
-      "numero": "07",
-      "titre": "Transmettre & former",
-      "description": "Intervenir auprès d'étudiants et professionnels, partager des repères sur la pair-aidance et le pouvoir d'agir, utiliser des outils pédagogiques accessibles. La personne concernée comme partenaire des apprentissages.",
-      "icone": "chalkboard-teacher"
-    },
-    {
-      "id": 8,
-      "numero": "08",
-      "titre": "Soutenir l'espoir",
-      "description": "Axe transversal : montrer que les parcours ne sont pas figés, valoriser les ressources et avancées, permettre des choix éclairés, partager des expériences qui ouvrent des possibles sans imposer de modèle.",
-      "icone": "heart"
-    }
-  ],
-  "actions": [
-    {
-      "id": 1,
-      "titre": "Journée d'échanges autour de la Pair-Aidance",
-      "date": "2026-09-22",
-      "date_affichage": "22 septembre 2026",
-      "description_courte": "Échanges riches avec professionnels et personnes concernées sur la pair-aidance",
-      "description_longue": "Une journée complète d'échanges organisée avec l'USSAP et les CEMÉA pour faire connaître la pair-aidance auprès des professionnels de santé et du social, et valoriser le savoir expérientiel des personnes concernées.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Entr'AideS",
-      "lieu": "USSAP / CEMÉA, Perpignan",
-      "partenaires": [
-        "USSAP",
-        "CEMÉA"
-      ],
-      "images": [
-        "assets/images/actions/journee-echanges-2026-1.jpg",
-        "assets/images/actions/journee-echanges-2026-2.jpg"
-      ],
-      "documents": [
+    "axes_action": [
         {
-          "titre": "Affiche Journée Échanges 2026",
-          "url": "assets/docs/affiche-journee-echanges-2026.pdf",
-          "type": "pdf",
-          "taille": "2.4 Mo"
-        }
-      ],
-      "annee": 2026,
-      "tags": [
-        "sensibilisation",
-        "pair-aidance",
-        "professionnels",
-        "partenariat"
-      ]
-    },
-    {
-      "id": 2,
-      "titre": "Commando des Barjos",
-      "date": "2026-06-14",
-      "date_affichage": "14 juin 2026",
-      "description_courte": "Parcours d'obstacles inclusif et solidaire à Palau-del-Vidre",
-      "description_longue": "Le Commando des Barjos est un événement sportif inclusif où personnes valides et en situation de handicap courent ensemble. Une belle démonstration de mixité et de dépassement de soi.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Action Santé",
-      "lieu": "Palau-del-Vidre",
-      "partenaires": [
-        "Action Santé",
-        "Mairie de Palau-del-Vidre"
-      ],
-      "images": [
-        "assets/images/actions/commando-barjos-2026-1.jpg"
-      ],
-      "documents": [],
-      "annee": 2026,
-      "tags": [
-        "sport",
-        "inclusion",
-        "handicap",
-        "mixité"
-      ]
-    },
-    {
-      "id": 3,
-      "titre": "HACKXION 2026",
-      "date": "2026-11-15",
-      "date_affichage": "Novembre 2026",
-      "description_courte": "Hackathon innovation handicap - 3e édition consécutive retenue",
-      "description_longue": "Troisième année consécutive que le projet HACKXION est sélectionné. Ce hackathon réunit étudiants, professionnels et personnes concernées pour co-créer des solutions innovantes autour du handicap et de l'autonomie.",
-      "type": "projet",
-      "statut": "en_cours",
-      "porteur": "Entr'AideS",
-      "lieu": "À définir",
-      "partenaires": [
-        "Université de Perpignan",
-        "ARS Occitanie"
-      ],
-      "images": [
-        "assets/images/actions/hackxion-2026-1.jpg"
-      ],
-      "documents": [
+            "id": 1,
+            "numero": "01",
+            "titre": "Sensibiliser",
+            "description": "Faire mieux comprendre les réalités vécues, contribuer à faire évoluer les représentations. Intervenir auprès de publics variés : scolaires, étudiants, professionnels, associations, institutions, seniors et grand public.",
+            "icone": "bullhorn"
+        },
         {
-          "titre": "Dossier de presse HACKXION 2026",
-          "url": "assets/docs/dp-hackxion-2026.pdf",
-          "type": "pdf",
-          "taille": "1.8 Mo"
-        }
-      ],
-      "annee": 2026,
-      "tags": [
-        "innovation",
-        "handicap",
-        "etudiants",
-        "co-construction"
-      ]
-    },
-    {
-      "id": 4,
-      "titre": "Hackathon Handicap",
-      "date": "2026-04-10",
-      "date_affichage": "Avril 2026",
-      "description_courte": "Hackathon annuel sur le handicap à Cabestany",
-      "description_longue": "Événement annuel réunissant développeurs, designers, professionnels de santé et personnes concernées pour imaginer des solutions numériques et techniques améliorant l'autonomie.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Partenaires locaux",
-      "lieu": "Cabestany",
-      "partenaires": [
-        "Mairie de Cabestany",
-        "Associations locales"
-      ],
-      "images": [],
-      "documents": [],
-      "annee": 2026,
-      "tags": [
-        "hackathon",
-        "handicap",
-        "numerique",
-        "autonomie"
-      ]
-    },
-    {
-      "id": 5,
-      "titre": "Ateliers mensuels de pair-aidance",
-      "date": "2026-10-01",
-      "date_affichage": "Mensuel (à partir d'octobre 2026)",
-      "description_courte": "Groupes d'échange et ateliers thématiques pour pairs-aidants et personnes concernées",
-      "description_longue": "Programme d'ateliers mensuels animés par des pairs-aidants formés : gestion des émotions, communication bienveillante, connaissance de ses droits, orientation vers les ressources.",
-      "type": "atelier",
-      "statut": "a_venir",
-      "porteur": "Entr'AideS",
-      "lieu": "Local Entr'AideS, Perpignan",
-      "partenaires": [],
-      "images": [],
-      "documents": [
+            "id": 2,
+            "numero": "02",
+            "titre": "Favoriser l'inclusion",
+            "description": "Agir pour que chacun trouve sa place. Créer des espaces accessibles et accueillants, lutter contre les préjugés et l'isolement, valoriser les complémentarités entre savoirs expérientiels, professionnels et académiques.",
+            "icone": "users"
+        },
         {
-          "titre": "Programme ateliers 2026-2027",
-          "url": "assets/docs/programme-ateliers-2026-2027.pdf",
-          "type": "pdf",
-          "taille": "850 Ko"
+            "id": 3,
+            "numero": "03",
+            "titre": "Créer des ateliers",
+            "description": "Offrir des espaces de partage sans jugement : ateliers thématiques, groupes d'échange, temps conviviaux. Permettre l'expression des vécus, partager des outils concrets, faire émerger les compétences issues de l'expérience.",
+            "icone": "comments"
+        },
+        {
+            "id": 4,
+            "numero": "04",
+            "titre": "Développer la pair-aidance",
+            "description": "Expliquer ce qu'est la pair-aidance, valoriser la formation et la posture, soutenir les personnes qui souhaitent construire un projet, favoriser la reconnaissance des pair-aidants dans les équipes.",
+            "icone": "hands-helping"
+        },
+        {
+            "id": 5,
+            "numero": "05",
+            "titre": "Accompagner & orienter",
+            "description": "Faciliter l'accès aux ressources, accueillir la parole, informer et orienter vers les interlocuteurs adaptés, mettre en lien avec les partenaires. Ne pas se substituer aux professionnels.",
+            "icone": "compass"
+        },
+        {
+            "id": 6,
+            "numero": "06",
+            "titre": "Co-construire en réseau",
+            "description": "Développer des projets avec les acteurs du territoire, participer à des dynamiques inter-associatives, concevoir des outils avec les personnes concernées. Faire « avec » plutôt que « pour ».",
+            "icone": "network"
+        },
+        {
+            "id": 7,
+            "numero": "07",
+            "titre": "Transmettre & former",
+            "description": "Intervenir auprès d'étudiants et professionnels, partager des repères sur la pair-aidance et le pouvoir d'agir, utiliser des outils pédagogiques accessibles. La personne concernée comme partenaire des apprentissages.",
+            "icone": "chalkboard-teacher"
+        },
+        {
+            "id": 8,
+            "numero": "08",
+            "titre": "Soutenir l'espoir",
+            "description": "Axe transversal : montrer que les parcours ne sont pas figés, valoriser les ressources et avancées, permettre des choix éclairés, partager des expériences qui ouvrent des possibles sans imposer de modèle.",
+            "icone": "heart"
         }
-      ],
-      "annee": 2026,
-      "tags": [
-        "atelier",
-        "pair-aidance",
-        "formation",
-        "echange"
-      ]
-    },
-    {
-      "id": 6,
-      "titre": "HACKXION 2025",
-      "date": "2025-11-15",
-      "date_affichage": "Novembre 2025",
-      "description_courte": "2e édition du hackathon innovation handicap",
-      "description_longue": "Deuxième édition du hackathon HACKXION, avec de nouveaux défis proposés par les partenaires et les personnes concernées.",
-      "type": "projet",
-      "statut": "realisee",
-      "porteur": "Entr'AideS",
-      "lieu": "Université de Perpignan",
-      "partenaires": [
-        "Université de Perpignan"
-      ],
-      "images": [
-        "assets/images/actions/hackxion-2025-1.jpg"
-      ],
-      "documents": [],
-      "annee": 2025,
-      "tags": [
-        "innovation",
-        "handicap",
-        "etudiants"
-      ]
-    },
-    {
-      "id": 7,
-      "titre": "Hackathon Handicap 2025",
-      "date": "2025-04-10",
-      "date_affichage": "Avril 2025",
-      "description_courte": "Hackathon annuel sur le handicap à Cabestany",
-      "description_longue": "Édition 2025 du hackathon handicap annuel.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Partenaires locaux",
-      "lieu": "Cabestany",
-      "partenaires": [],
-      "images": [],
-      "documents": [],
-      "annee": 2025,
-      "tags": [
-        "hackathon",
-        "handicap"
-      ]
-    },
-    {
-      "id": 8,
-      "titre": "HACKXION 2024",
-      "date": "2024-11-15",
-      "date_affichage": "Novembre 2024",
-      "description_courte": "1re édition du hackathon innovation handicap",
-      "description_longue": "Lancement du projet HACKXION, hackathon innovation autour du handicap et de l'autonomie.",
-      "type": "projet",
-      "statut": "realisee",
-      "porteur": "Entr'AideS",
-      "lieu": "Saleilles / Toulouges",
-      "partenaires": [],
-      "images": [],
-      "documents": [],
-      "annee": 2024,
-      "tags": [
-        "innovation",
-        "handicap",
-        "lancement"
-      ]
-    },
-    {
-      "id": 9,
-      "titre": "Hackathon Handicap 2024",
-      "date": "2024-04-10",
-      "date_affichage": "Avril 2024",
-      "description_courte": "Hackathon annuel sur le handicap à Cabestany",
-      "description_longue": "Édition 2024 du hackathon handicap annuel.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Partenaires locaux",
-      "lieu": "Cabestany",
-      "partenaires": [],
-      "images": [],
-      "documents": [],
-      "annee": 2024,
-      "tags": [
-        "hackathon",
-        "handicap"
-      ]
-    },
-    {
-      "id": 10,
-      "titre": "Hackathon Handicap 2023",
-      "date": "2023-04-10",
-      "date_affichage": "Avril 2023",
-      "description_courte": "Hackathon annuel sur le handicap à Cabestany",
-      "description_longue": "Édition 2023 du hackathon handicap annuel.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Partenaires locaux",
-      "lieu": "Cabestany",
-      "partenaires": [],
-      "images": [],
-      "documents": [],
-      "annee": 2023,
-      "tags": [
-        "hackathon",
-        "handicap"
-      ]
-    },
-    {
-      "id": 11,
-      "titre": "Participation aux matchs Dragons Catalans Handi",
-      "date": "2023-09-15",
-      "date_affichage": "Septembre 2023",
-      "description_courte": "Entr'AideS invitée aux matchs de rugby handisport",
-      "description_longue": "Participation aux matchs des Dragons Catalans Handisport pour sensibiliser au handisport et à l'inclusion par le sport.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Dragons Catalans",
-      "lieu": "Stade Gilbert Brutus, Perpignan",
-      "partenaires": [
-        "Dragons Catalans"
-      ],
-      "images": [],
-      "documents": [],
-      "annee": 2023,
-      "tags": [
-        "sport",
-        "handisport",
-        "inclusion",
-        "rugby"
-      ]
-    },
-    {
-      "id": 12,
-      "titre": "Vitalsport Decathlon - Invitée d'honneur",
-      "date": "2022-09-10",
-      "date_affichage": "Septembre 2022",
-      "description_courte": "Entr'AideS invitée d'honneur au Vitalsport Decathlon",
-      "description_longue": "Présence de l'association au village Vitalsport pour faire connaître la pair-aidance auprès du grand public.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Decathlon",
-      "lieu": "Decathlon Perpignan",
-      "partenaires": [
-        "Decathlon"
-      ],
-      "images": [],
-      "documents": [],
-      "annee": 2022,
-      "tags": [
-        "sensibilisation",
-        "grand public",
-        "sport"
-      ]
-    },
-    {
-      "id": 13,
-      "titre": "Course « RUN… »",
-      "date": "2022-06-15",
-      "date_affichage": "Juin 2022",
-      "description_courte": "Course solidaire au profit de l'association",
-      "description_longue": "Course organisée pour récolter des fonds et faire connaître l'association lors de sa création.",
-      "type": "evenement",
-      "statut": "realisee",
-      "porteur": "Entr'AideS",
-      "lieu": "Perpignan",
-      "partenaires": [],
-      "images": [],
-      "documents": [],
-      "annee": 2022,
-      "tags": [
-        "course",
-        "solidarite",
-        "fondation"
-      ]
+    ],
+    "actions": [
+        {
+            "id": 1,
+            "titre": "Journée d'échanges autour de la Pair-Aidance",
+            "date": "2026-09-22",
+            "date_affichage": "22 septembre 2026",
+            "description_courte": "Échanges riches avec professionnels et personnes concernées sur la pair-aidance",
+            "description_longue": "Une journée complète d'échanges organisée avec l'USSAP et les CEMÉA pour faire connaître la pair-aidance auprès des professionnels de santé et du social, et valoriser le savoir expérientiel des personnes concernées.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Entr'AideS",
+            "lieu": "USSAP / CEMÉA, Perpignan",
+            "partenaires": [
+                "USSAP",
+                "CEMÉA"
+            ],
+            "images": [
+                "assets/images/actions/journee-echanges-2026-1.jpg",
+                "assets/images/actions/journee-echanges-2026-2.jpg"
+            ],
+            "documents": [
+                {
+                    "titre": "Affiche Journée Échanges 2026",
+                    "url": "assets/docs/affiche-journee-echanges-2026.pdf",
+                    "type": "pdf",
+                    "taille": "2.4 Mo"
+                }
+            ],
+            "annee": 2026,
+            "tags": [
+                "sensibilisation",
+                "pair-aidance",
+                "professionnels",
+                "partenariat"
+            ]
+        },
+        {
+            "id": 2,
+            "titre": "Commando des Barjos",
+            "date": "2026-06-14",
+            "date_affichage": "14 juin 2026",
+            "description_courte": "Parcours d'obstacles inclusif et solidaire à Palau-del-Vidre",
+            "description_longue": "Le Commando des Barjos est un événement sportif inclusif où personnes valides et en situation de handicap courent ensemble. Une belle démonstration de mixité et de dépassement de soi.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Action Santé",
+            "lieu": "Palau-del-Vidre",
+            "partenaires": [
+                "Action Santé",
+                "Mairie de Palau-del-Vidre"
+            ],
+            "images": [
+                "assets/images/actions/commando-barjos-2026-1.jpg"
+            ],
+            "documents": [],
+            "annee": 2026,
+            "tags": [
+                "sport",
+                "inclusion",
+                "handicap",
+                "mixité"
+            ]
+        },
+        {
+            "id": 3,
+            "titre": "HACKXION 2026",
+            "date": "2026-11-15",
+            "date_affichage": "Novembre 2026",
+            "description_courte": "Hackathon innovation handicap - 3e édition consécutive retenue",
+            "description_longue": "Troisième année consécutive que le projet HACKXION est sélectionné. Ce hackathon réunit étudiants, professionnels et personnes concernées pour co-créer des solutions innovantes autour du handicap et de l'autonomie.",
+            "type": "projet",
+            "statut": "en_cours",
+            "porteur": "Entr'AideS",
+            "lieu": "À définir",
+            "partenaires": [
+                "Université de Perpignan",
+                "ARS Occitanie"
+            ],
+            "images": [
+                "assets/images/actions/hackxion-2026-1.jpg"
+            ],
+            "documents": [
+                {
+                    "titre": "Dossier de presse HACKXION 2026",
+                    "url": "assets/docs/dp-hackxion-2026.pdf",
+                    "type": "pdf",
+                    "taille": "1.8 Mo"
+                }
+            ],
+            "annee": 2026,
+            "tags": [
+                "innovation",
+                "handicap",
+                "etudiants",
+                "co-construction"
+            ]
+        },
+        {
+            "id": 4,
+            "titre": "Hackathon Handicap",
+            "date": "2026-04-10",
+            "date_affichage": "Avril 2026",
+            "description_courte": "Hackathon annuel sur le handicap à Cabestany",
+            "description_longue": "Événement annuel réunissant développeurs, designers, professionnels de santé et personnes concernées pour imaginer des solutions numériques et techniques améliorant l'autonomie.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Partenaires locaux",
+            "lieu": "Cabestany",
+            "partenaires": [
+                "Mairie de Cabestany",
+                "Associations locales"
+            ],
+            "images": [],
+            "documents": [],
+            "annee": 2026,
+            "tags": [
+                "hackathon",
+                "handicap",
+                "numerique",
+                "autonomie"
+            ]
+        },
+        {
+            "id": 5,
+            "titre": "Ateliers mensuels de pair-aidance",
+            "date": "2026-10-01",
+            "date_affichage": "Mensuel (à partir d'octobre 2026)",
+            "description_courte": "Groupes d'échange et ateliers thématiques pour pairs-aidants et personnes concernées",
+            "description_longue": "Programme d'ateliers mensuels animés par des pairs-aidants formés : gestion des émotions, communication bienveillante, connaissance de ses droits, orientation vers les ressources.",
+            "type": "atelier",
+            "statut": "a_venir",
+            "porteur": "Entr'AideS",
+            "lieu": "Local Entr'AideS, Perpignan",
+            "partenaires": [],
+            "images": [],
+            "documents": [
+                {
+                    "titre": "Programme ateliers 2026-2027",
+                    "url": "assets/docs/programme-ateliers-2026-2027.pdf",
+                    "type": "pdf",
+                    "taille": "850 Ko"
+                }
+            ],
+            "annee": 2026,
+            "tags": [
+                "atelier",
+                "pair-aidance",
+                "formation",
+                "echange"
+            ]
+        },
+        {
+            "id": 6,
+            "titre": "HACKXION 2025",
+            "date": "2025-11-15",
+            "date_affichage": "Novembre 2025",
+            "description_courte": "2e édition du hackathon innovation handicap",
+            "description_longue": "Deuxième édition du hackathon HACKXION, avec de nouveaux défis proposés par les partenaires et les personnes concernées.",
+            "type": "projet",
+            "statut": "realisee",
+            "porteur": "Entr'AideS",
+            "lieu": "Université de Perpignan",
+            "partenaires": [
+                "Université de Perpignan"
+            ],
+            "images": [
+                "assets/images/actions/hackxion-2025-1.jpg"
+            ],
+            "documents": [],
+            "annee": 2025,
+            "tags": [
+                "innovation",
+                "handicap",
+                "etudiants"
+            ]
+        },
+        {
+            "id": 7,
+            "titre": "Hackathon Handicap 2025",
+            "date": "2025-04-10",
+            "date_affichage": "Avril 2025",
+            "description_courte": "Hackathon annuel sur le handicap à Cabestany",
+            "description_longue": "Édition 2025 du hackathon handicap annuel.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Partenaires locaux",
+            "lieu": "Cabestany",
+            "partenaires": [],
+            "images": [],
+            "documents": [],
+            "annee": 2025,
+            "tags": [
+                "hackathon",
+                "handicap"
+            ]
+        },
+        {
+            "id": 8,
+            "titre": "HACKXION 2024",
+            "date": "2024-11-15",
+            "date_affichage": "Novembre 2024",
+            "description_courte": "1re édition du hackathon innovation handicap",
+            "description_longue": "Lancement du projet HACKXION, hackathon innovation autour du handicap et de l'autonomie.",
+            "type": "projet",
+            "statut": "realisee",
+            "porteur": "Entr'AideS",
+            "lieu": "Saleilles / Toulouges",
+            "partenaires": [],
+            "images": [],
+            "documents": [],
+            "annee": 2024,
+            "tags": [
+                "innovation",
+                "handicap",
+                "lancement"
+            ]
+        },
+        {
+            "id": 9,
+            "titre": "Hackathon Handicap 2024",
+            "date": "2024-04-10",
+            "date_affichage": "Avril 2024",
+            "description_courte": "Hackathon annuel sur le handicap à Cabestany",
+            "description_longue": "Édition 2024 du hackathon handicap annuel.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Partenaires locaux",
+            "lieu": "Cabestany",
+            "partenaires": [],
+            "images": [],
+            "documents": [],
+            "annee": 2024,
+            "tags": [
+                "hackathon",
+                "handicap"
+            ]
+        },
+        {
+            "id": 10,
+            "titre": "Hackathon Handicap 2023",
+            "date": "2023-04-10",
+            "date_affichage": "Avril 2023",
+            "description_courte": "Hackathon annuel sur le handicap à Cabestany",
+            "description_longue": "Édition 2023 du hackathon handicap annuel.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Partenaires locaux",
+            "lieu": "Cabestany",
+            "partenaires": [],
+            "images": [],
+            "documents": [],
+            "annee": 2023,
+            "tags": [
+                "hackathon",
+                "handicap"
+            ]
+        },
+        {
+            "id": 11,
+            "titre": "Participation aux matchs Dragons Catalans Handi",
+            "date": "2023-09-15",
+            "date_affichage": "Septembre 2023",
+            "description_courte": "Entr'AideS invitée aux matchs de rugby handisport",
+            "description_longue": "Participation aux matchs des Dragons Catalans Handisport pour sensibiliser au handisport et à l'inclusion par le sport.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Dragons Catalans",
+            "lieu": "Stade Gilbert Brutus, Perpignan",
+            "partenaires": [
+                "Dragons Catalans"
+            ],
+            "images": [],
+            "documents": [],
+            "annee": 2023,
+            "tags": [
+                "sport",
+                "handisport",
+                "inclusion",
+                "rugby"
+            ]
+        },
+        {
+            "id": 12,
+            "titre": "Vitalsport Decathlon - Invitée d'honneur",
+            "date": "2022-09-10",
+            "date_affichage": "Septembre 2022",
+            "description_courte": "Entr'AideS invitée d'honneur au Vitalsport Decathlon",
+            "description_longue": "Présence de l'association au village Vitalsport pour faire connaître la pair-aidance auprès du grand public.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Decathlon",
+            "lieu": "Decathlon Perpignan",
+            "partenaires": [
+                "Decathlon"
+            ],
+            "images": [],
+            "documents": [],
+            "annee": 2022,
+            "tags": [
+                "sensibilisation",
+                "grand public",
+                "sport"
+            ]
+        },
+        {
+            "id": 13,
+            "titre": "Course « RUN… »",
+            "date": "2022-06-15",
+            "date_affichage": "Juin 2022",
+            "description_courte": "Course solidaire au profit de l'association",
+            "description_longue": "Course organisée pour récolter des fonds et faire connaître l'association lors de sa création.",
+            "type": "evenement",
+            "statut": "realisee",
+            "porteur": "Entr'AideS",
+            "lieu": "Perpignan",
+            "partenaires": [],
+            "images": [],
+            "documents": [],
+            "annee": 2022,
+            "tags": [
+                "course",
+                "solidarite",
+                "fondation"
+            ]
+        }
+    ],
+    "prochaines_actions": [
+        {
+            "id": 14,
+            "date": "Prochainement",
+            "titre": "Nouvelles journées d'échanges et ateliers",
+            "statut": "En préparation",
+            "type": "atelier"
+        },
+        {
+            "id": 15,
+            "date": "2026-2027",
+            "titre": "HACKXION 2027",
+            "statut": "4e édition en projet",
+            "type": "projet"
+        }
+    ],
+    "meta": {
+        "created_at": "2026-11-29",
+        "updated_at": "2026-11-29T17:09:52.445690",
+        "version": "2.0"
     }
-  ],
-  "prochaines_actions": [
-    {
-      "id": 14,
-      "date": "Prochainement",
-      "titre": "Nouvelles journées d'échanges et ateliers",
-      "statut": "En préparation",
-      "type": "atelier"
-    },
-    {
-      "id": 15,
-      "date": "2026-2027",
-      "titre": "HACKXION 2027",
-      "statut": "4e édition en projet",
-      "type": "projet"
-    }
-  ],
-  "meta": {
-    "created_at": "2026-11-29",
-    "updated_at": "2026-11-29T13:51:55.455111",
-    "version": "2.0"
-  }
 }
