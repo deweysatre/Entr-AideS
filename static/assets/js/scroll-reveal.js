@@ -1,8 +1,7 @@
 (() => {
-    const targets = document.querySelectorAll("[data-reveal]");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduceMotion || !("IntersectionObserver" in window) || targets.length === 0) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
         return;
     }
 
@@ -19,6 +18,17 @@
         threshold: 0.08
     });
 
+    function observeTargets(root = document) {
+        const targets = root.querySelectorAll("[data-reveal]:not(.is-observed)");
+        targets.forEach((target) => {
+            target.classList.add("is-observed");
+            observer.observe(target);
+        });
+    }
+
     document.documentElement.classList.add("reveal-enabled");
-    targets.forEach((target) => observer.observe(target));
+    observeTargets();
+
+    // Expose for dynamic content
+    window.scrollRevealObserve = observeTargets;
 })();
