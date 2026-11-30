@@ -15,6 +15,7 @@ from flask import (
     send_from_directory,
     url_for,
 )
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(
     __name__,
@@ -22,6 +23,8 @@ app = Flask(
     static_url_path="/static",
     template_folder="static/templates",
 )
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+app.config['PREFERRED_URL_SCHEME'] = 'https'
 
 # Configuration admin
 app.config["SECRET_KEY"] = os.environ.get(
