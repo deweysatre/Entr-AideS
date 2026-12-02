@@ -2,9 +2,9 @@
 {% block title %}Gestion des actualités — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+<div class="page-header" data-reveal>
     <h2>Actualités</h2>
-    <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}">Nouvelle actualité</a>
+    <a class="button button-blue" href="{{ url_for('admin_actualite_new') }}">Nouvelle actualité</a>
 </div>
 
 {% if actualites %}
@@ -47,7 +47,7 @@
 <div class="empty-state" data-reveal>
     <div class="icon">📰</div>
     <p>Aucune actualité pour le moment.</p>
-    <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}" style="margin-top: 16px;">Créer la première actualité</a>
+    <a class="button button-blue" href="{{ url_for('admin_actualite_new') }}" style="margin-top: 16px;">Créer la première actualité</a>
 </div>
 {% endif %}
 {% endblock %}

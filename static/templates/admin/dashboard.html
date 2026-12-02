@@ -2,44 +2,36 @@
 {% block title %}Tableau de bord — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div class="stats-grid">
-    <div class="stat-card" data-reveal>
+<div class="stats-grid" data-reveal>
+    <div class="stat-card">
         <div class="stat-number">{{ axes_count }}</div>
         <div class="stat-label">Axes d'action</div>
     </div>
-    <div class="stat-card" data-reveal>
+    <div class="stat-card">
         <div class="stat-number">{{ actions_count }}</div>
         <div class="stat-label">Actions détaillées</div>
     </div>
-    <div class="stat-card" data-reveal>
+    <div class="stat-card">
         <div class="stat-number">{{ actualites_count }}</div>
         <div class="stat-label">Actualités</div>
     </div>
-    <div class="stat-card" data-reveal>
+    <div class="stat-card">
         <div class="stat-number">{{ temoignages_count }}</div>
         <div class="stat-label">Témoignages</div>
     </div>
 </div>
 
-<div data-reveal>
-    <h2 style="margin-bottom: 16px;">Accès rapides</h2>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a class="btn btn-primary" href="{{ url_for('admin_actions') }}">Gérer les actions</a>
-        <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}">Nouvelle action</a>
-        <a class="btn btn-primary" href="{{ url_for('admin_actualites') }}">Gérer les actualités</a>
-        <a class="btn btn-primary" href="{{ url_for('admin_actualite_new') }}">Nouvelle actualité</a>
-        <a class="btn btn-secondary" href="{{ url_for('admin_temoignages') }}">Gérer les témoignages</a>
-        <a class="btn btn-secondary" href="{{ url_for('admin_temoignage_new') }}">Nouveau témoignage</a>
+<div data-reveal style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);">
+    <div class="section-heading">
+        <h2>Rappels importants</h2>
     </div>
-</div>
-
-<div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line);" data-reveal>
-    <h2 style="margin-bottom: 16px;">Rappels importants</h2>
     <ul style="color: var(--muted); line-height: 1.8;">
-        <li>Les modifications sont sauvegardées dans <code>database/actions.json</code> et <code>database/temoignages.json</code></li>
+        <li>Les modifications sont sauvegardées dans <code>database/actions.json</code> et
+            <code>database/temoignages.json</code></li>
         <li>Après modification, le site se met à jour automatiquement (pas de build nécessaire)</li>
         <li>Pour déployer : <code>git add database/ && git commit -m "..." && git push</code></li>
-        <li>Identifiants admin : définis dans les variables d'environnement <code>ADMIN_USERNAME</code> / <code>ADMIN_PASSWORD</code></li>
+        <li>Identifiants admin : définis dans les variables d'environnement <code>ADMIN_USERNAME</code> /
+            <code>ADMIN_PASSWORD</code></li>
     </ul>
 </div>
 {% endblock %}

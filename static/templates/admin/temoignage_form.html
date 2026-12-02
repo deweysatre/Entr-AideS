@@ -2,19 +2,19 @@
 {% block title %}{% if temoignage %}Modifier{% else %}Nouveau{% endif %} témoignage — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+<div class="page-header" data-reveal>
     <h2>{% if temoignage %}Modifier le témoignage{% else %}Nouveau témoignage{% endif %}</h2>
-    <a class="btn btn-secondary" href="{{ url_for('admin_temoignages') }}">Retour à la liste</a>
+    <a class="button button-outline" href="{{ url_for('admin_temoignages') }}">Retour à la liste</a>
 </div>
 
 <form method="POST" action="{{ form_action }}">
     <div class="form-grid">
         <div class="form-group">
-            <label for="prenom">Prénom *</label>
+            <label for="prenom">Prénom <span class="required">*</span></label>
             <input type="text" id="prenom" name="prenom" value="{{ temoignage.prenom if temoignage else '' }}" required placeholder="Prénom">
         </div>
         <div class="form-group">
-            <label for="role">Rôle *</label>
+            <label for="role">Rôle <span class="required">*</span></label>
             <input type="text" id="role" name="role" value="{{ temoignage.role if temoignage else '' }}" required placeholder="Ex: Pair-aidant, Participant, Partenaire...">
         </div>
         <div class="form-group">
@@ -22,19 +22,19 @@
             <input type="date" id="date" name="date" value="{{ temoignage.date if temoignage else '' }}">
         </div>
         <div class="form-group full-width">
-            <label for="contexte">Contexte *</label>
+            <label for="contexte">Contexte <span class="required">*</span></label>
             <input type="text" id="contexte" name="contexte" value="{{ temoignage.contexte if temoignage else '' }}" required placeholder="Ex: Bénévole depuis 2023, Membre depuis 2024...">
         </div>
         <div class="form-group full-width">
-            <label for="texte">Témoignage *</label>
+            <label for="texte">Témoignage <span class="required">*</span></label>
             <textarea id="texte" name="texte" required rows="6">{{ temoignage.texte if temoignage else '' }}</textarea>
             <p class="form-help">Le texte complet du témoignage</p>
         </div>
     </div>
 
     <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Enregistrer</button>
-        <a class="btn btn-secondary" href="{{ url_for('admin_temoignages') }}">Annuler</a>
+        <button type="submit" class="button button-blue">Enregistrer</button>
+        <a class="button button-outline" href="{{ url_for('admin_temoignages') }}">Annuler</a>
     </div>
 </form>
 {% endblock %}

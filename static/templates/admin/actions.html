@@ -2,9 +2,9 @@
 {% block title %}Gestion des actions — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+<div class="page-header" data-reveal>
     <h2>Actions détaillées</h2>
-    <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}">Nouvelle action</a>
+    <a class="button button-blue" href="{{ url_for('admin_action_new') }}">Nouvelle action</a>
 </div>
 
 {% if actions %}
@@ -47,27 +47,31 @@
 <div class="empty-state" data-reveal>
     <div class="icon">📋</div>
     <p>Aucune action pour le moment.</p>
-    <a class="btn btn-primary" href="{{ url_for('admin_action_new') }}" style="margin-top: 16px;">Créer la première action</a>
+    <a class="button button-blue" href="{{ url_for('admin_action_new') }}" style="margin-top: 16px;">Créer la première action</a>
 </div>
 {% endif %}
 
-<h2 style="margin-top: 48px; margin-bottom: 16px;">Axes d'action (non modifiables ici)</h2>
-<table class="admin-table" data-reveal>
-    <thead>
-        <tr>
-            <th>N°</th>
-            <th>Titre</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for axe in axes %}
-        <tr>
-            <td>{{ axe.numero }}</td>
-            <td>{{ axe.titre }}</td>
-            <td style="max-width: 400px; color: var(--muted);">{{ axe.description }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div data-reveal style="margin-top: 48px;">
+    <div class="section-heading">
+        <h2>Axes d'action (non modifiables ici)</h2>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Titre</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for axe in axes %}
+            <tr>
+                <td>{{ axe.numero }}</td>
+                <td>{{ axe.titre }}</td>
+                <td style="max-width: 400px; color: var(--muted);">{{ axe.description }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

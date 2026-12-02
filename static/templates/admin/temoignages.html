@@ -2,9 +2,9 @@
 {% block title %}Gestion des témoignages — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+<div class="page-header" data-reveal>
     <h2>Témoignages</h2>
-    <a class="btn btn-primary" href="{{ url_for('admin_temoignage_new') }}">Nouveau témoignage</a>
+    <a class="button button-blue" href="{{ url_for('admin_temoignage_new') }}">Nouveau témoignage</a>
 </div>
 
 {% if temoignages %}
@@ -45,7 +45,7 @@
 <div class="empty-state" data-reveal>
     <div class="icon">💬</div>
     <p>Aucun témoignage pour le moment.</p>
-    <a class="btn btn-primary" href="{{ url_for('admin_temoignage_new') }}" style="margin-top: 16px;">Créer le premier témoignage</a>
+    <a class="button button-blue" href="{{ url_for('admin_temoignage_new') }}" style="margin-top: 16px;">Créer le premier témoignage</a>
 </div>
 {% endif %}
 {% endblock %}

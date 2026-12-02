@@ -2,19 +2,19 @@
 {% block title %}{% if action %}Modifier{% else %}Nouvelle{% endif %} action — Administration Entr'AideS{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+<div class="page-header" data-reveal>
     <h2>{% if action %}Modifier l'action{% else %}Nouvelle action{% endif %}</h2>
-    <a class="btn btn-secondary" href="{{ url_for('admin_actions') }}">Retour à la liste</a>
+    <a class="button button-outline" href="{{ url_for('admin_actions') }}">Retour à la liste</a>
 </div>
 
 <form method="POST" action="{{ form_action }}">
     <div class="form-grid">
         <div class="form-group">
-            <label for="titre">Titre *</label>
+            <label for="titre">Titre <span class="required">*</span></label>
             <input type="text" id="titre" name="titre" value="{{ action.titre if action else '' }}" required>
         </div>
         <div class="form-group">
-            <label for="date">Date (YYYY-MM-DD) *</label>
+            <label for="date">Date (YYYY-MM-DD) <span class="required">*</span></label>
             <input type="date" id="date" name="date" value="{{ action.date if action else '' }}" required>
         </div>
         <div class="form-group">
@@ -23,11 +23,11 @@
             <p class="form-help">Format libre pour l'affichage public</p>
         </div>
         <div class="form-group">
-            <label for="annee">Année *</label>
+            <label for="annee">Année <span class="required">*</span></label>
             <input type="number" id="annee" name="annee" value="{{ action.annee if action else 2026 }}" min="2022" max="2030" required>
         </div>
         <div class="form-group">
-            <label for="type">Type *</label>
+            <label for="type">Type <span class="required">*</span></label>
             <select id="type" name="type" required>
                 <option value="evenement" {% if action and action.type == 'evenement' %}selected{% endif %}>Événement</option>
                 <option value="projet" {% if action and action.type == 'projet' %}selected{% endif %}>Projet</option>
@@ -37,7 +37,7 @@
             </select>
         </div>
         <div class="form-group">
-            <label for="statut">Statut *</label>
+            <label for="statut">Statut <span class="required">*</span></label>
             <select id="statut" name="statut" required>
                 <option value="a_venir" {% if action and action.statut == 'a_venir' %}selected{% endif %}>À venir</option>
                 <option value="en_cours" {% if action and action.statut == 'en_cours' %}selected{% endif %}>En cours</option>
@@ -46,7 +46,7 @@
             </select>
         </div>
         <div class="form-group">
-            <label for="porteur">Porteur *</label>
+            <label for="porteur">Porteur <span class="required">*</span></label>
             <input type="text" id="porteur" name="porteur" value="{{ action.porteur if action else 'EntraideS' }}" required>
             <p class="form-help">"EntraideS" ou nom de l'organisme porteur (ex: Action Santé)</p>
         </div>
@@ -70,7 +70,7 @@
             <p class="form-help">Mots-clés pour le filtrage, séparés par des virgules</p>
         </div>
         <div class="form-group full-width">
-            <label for="description_courte">Description courte *</label>
+            <label for="description_courte">Description courte <span class="required">*</span></label>
             <textarea id="description_courte" name="description_courte" required>{{ action.description_courte if action else '' }}</textarea>
             <p class="form-help">Affichée dans la grille des actions (max ~200 caractères)</p>
         </div>
@@ -82,8 +82,8 @@
     </div>
 
     <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Enregistrer</button>
-        <a class="btn btn-secondary" href="{{ url_for('admin_actions') }}">Annuler</a>
+        <button type="submit" class="button button-blue">Enregistrer</button>
+        <a class="button button-outline" href="{{ url_for('admin_actions') }}">Annuler</a>
     </div>
 </form>
 {% endblock %}
