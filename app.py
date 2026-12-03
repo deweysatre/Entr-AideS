@@ -184,17 +184,45 @@ def generate_session_token():
     return secrets.token_urlsafe(32)
 
 
+def is_admin_session():
+    """Vérifie si la session est un admin (via .env)."""
+    return session.get("is_admin") is True
+
+
+def get_current_user():
+    """Récupère l'utilisateur courant (admin .env ou utilisateur DB)."""
+    if is_admin_session():
+        return {
+            "id": 0,
+            "username": os.environ.get("ADMIN_USERNAME", "admin"),
+            "role": "admin",
+            "is_admin": True,
+        }
+    user_id = session.get("user_id")
+    if user_id:
+        return get_user_by_id(user_id)
+    return None
+
+
 def requires_auth(f):
     """Décorateur pour protéger les routes admin avec une session."""
     @wraps(f)
     def decorated(*args, **kwargs):
-        user_id = session.get("user_id")
-        if not user_id:
-            return redirect(url_for("admin_login", next=request.url))
-        user = get_user_by_id(user_id)
+        user = get_current_user()
         if not user:
-            session.clear()
             return redirect(url_for("admin_login", next=request.url))
+        return f(*args, **kwargs)
+    return decorated
+
+
+def requires_admin(f):
+    """Décorateur pour protéger les routes réservées à l'admin principal (.env)."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        user = get_current_user()
+        if not user or not user.get("is_admin"):
+            flash("Accès refusé : réservé à l'administrateur principal", "error")
+            return redirect(url_for("admin_dashboard"))
         return f(*args, **kwargs)
     return decorated
 
@@ -203,7 +231,7 @@ def requires_auth(f):
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     """Page de connexion admin."""
-    if session.get("user_id"):
+    if get_current_user():
         return redirect(url_for("admin_dashboard"))
 
     error = None
@@ -216,11 +244,26 @@ def admin_login():
         if not username or not password:
             error = "Veuillez remplir tous les champs."
         else:
+            admin_username = os.environ.get("ADMIN_USERNAME", "admin")
+            admin_password = os.environ.get("ADMIN_PASSWORD", "")
+
+            # Vérifier d'abord l'admin .env
+            if username == admin_username and password == admin_password:
+                session.clear()
+                session["user_id"] = 0  # ID 0 = admin .env
+                session["username"] = admin_username
+                session["is_admin"] = True
+                session.permanent = True
+                flash("Connexion admin réussie", "success")
+                return redirect(next_url)
+
+            # Sinon vérifier les utilisateurs en base
             user = get_user_by_username(username)
             if user and verify_password(password, user["password_hash"]):
                 session.clear()
                 session["user_id"] = user["id"]
                 session["username"] = user["username"]
+                session["is_admin"] = False
                 session.permanent = True
                 update_last_login(user["id"])
                 flash("Connexion réussie", "success")
@@ -237,22 +280,6 @@ def admin_logout():
     session.clear()
     flash("Vous avez été déconnecté", "success")
     return redirect(url_for("admin_login"))
-
-
-# --- Admin-only decorator ---
-def requires_admin(f):
-    """Décorateur pour protéger les routes réservées à l'utilisateur 'admin'."""
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        user_id = session.get("user_id")
-        if not user_id:
-            return redirect(url_for("admin_login", next=request.url))
-        user = get_user_by_id(user_id)
-        if not user or user["username"] != "admin":
-            flash("Accès refusé : réservé à l'administrateur principal", "error")
-            return redirect(url_for("admin_dashboard"))
-        return f(*args, **kwargs)
-    return decorated
 
 
 # --- User Management Routes ---
@@ -289,6 +316,11 @@ def admin_user_new():
         elif "@" not in email:
             errors.append("Email invalide.")
 
+        # Interdire l'utilisation du nom d'utilisateur admin .env
+        admin_username = os.environ.get("ADMIN_USERNAME", "admin")
+        if username == admin_username:
+            errors.append(f"Ce nom d'utilisateur est réservé (admin .env).")
+
         users = load_users()
         if any(u["username"] == username for u in users):
             errors.append("Ce nom d'utilisateur existe déjà.")
@@ -314,7 +346,13 @@ def admin_user_edit(user_id):
         flash("Utilisateur non trouvé", "error")
         return redirect(url_for("admin_users"))
 
-    # Empêcher la suppression/modification de soi-même (sauf pour le mot de passe)
+    # Empêcher la modification de l'admin .env (username réservé)
+    admin_username = os.environ.get("ADMIN_USERNAME", "admin")
+    if user["username"] == admin_username:
+        flash("Impossible de modifier l'administrateur principal (géré via .env)", "error")
+        return redirect(url_for("admin_users"))
+
+    # Empêcher la modification de soi-même (sauf pour le mot de passe)
     current_user_id = session.get("user_id")
     if user_id == current_user_id:
         flash("Vous ne pouvez pas modifier votre propre compte depuis cette page", "error")
@@ -381,10 +419,16 @@ def admin_user_delete(user_id):
         flash("Utilisateur non trouvé", "error")
         return redirect(url_for("admin_users"))
 
-    # Empêcher la suppression du dernier admin
+    # Empêcher la suppression de l'admin .env (username réservé)
+    admin_username = os.environ.get("ADMIN_USERNAME", "admin")
+    if user["username"] == admin_username:
+        flash("Impossible de supprimer l'administrateur principal (géré via .env)", "error")
+        return redirect(url_for("admin_users"))
+
+    # Empêcher la suppression du dernier admin en base
     admin_count = sum(1 for u in users if u["role"] == "admin")
     if user["role"] == "admin" and admin_count <= 1:
-        flash("Impossible de supprimer le dernier administrateur", "error")
+        flash("Impossible de supprimer le dernier administrateur en base", "error")
         return redirect(url_for("admin_users"))
 
     users = [u for u in users if u["id"] != user_id]

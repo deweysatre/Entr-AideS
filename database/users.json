@@ -2,15 +2,15 @@
     "users": [
         {
             "id": 1,
-            "username": "admin",
-            "password_hash": "scrypt:32768:8:1$osNHWdzT5CvwtSeM$06352ce61535b25ab3d4f2ccd3a43d5bcc40e12b0359c0f31b42f3bfa8f0ee3ad40107b1ca093a6b08a0ec2c2f62d0c00680ec8571fa72fe3dafaadc7c08c678",
-            "email": "admin@entraid.es",
+            "username": "testuser",
+            "password_hash": "scrypt:32768:8:1$IjZn5JVdrqibRlqy$0e94b179209bfaeddd13cc1eca9fd26a3594c606412777e81163aeae56dc564596b61e25f9f935fc196d837d58816d54eaeec1a08ce78c19f596bd0fcc729457",
+            "email": "test@example.com",
             "role": "admin",
-            "created_at": "2024-01-01T00:00:00.000000",
-            "last_login": "2026-12-03T09:24:34.978649"
+            "created_at": "2026-12-03T09:39:31.931575",
+            "last_login": "2026-12-03T09:39:32.050071"
         }
     ],
     "meta": {
-        "updated_at": "2026-12-03T09:24:38.764717"
+        "updated_at": "2026-12-03T09:39:32.050088"
     }
 }
