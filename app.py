@@ -1,21 +1,23 @@
 import json
 import os
-from datetime import datetime
+import secrets
+from datetime import datetime, timedelta
 from functools import wraps
 from pathlib import Path
 
 from flask import (
     Flask,
-    Response,
     flash,
     jsonify,
     redirect,
     render_template,
     request,
     send_from_directory,
+    session,
     url_for,
 )
 from werkzeug.middleware.proxy_fix import ProxyFix
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(
     __name__,
@@ -26,18 +28,22 @@ app = Flask(
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 app.config['PREFERRED_URL_SCHEME'] = 'https'
 
-# Configuration admin
+# Configuration
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY", "dev-secret-change-in-production"
 )
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "changeme")
+# Session configuration
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = True  # Requires HTTPS
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
 
 # Chemin vers les fichiers de données
 BASE_DIR = Path(__file__).parent
 ACTIONS_DB_PATH = BASE_DIR / "database" / "actions.json"
 TEMOIGNAGES_DB_PATH = BASE_DIR / "database" / "temoignages.json"
 ACTUALITES_DB_PATH = BASE_DIR / "database" / "actualites.json"
+USERS_DB_PATH = BASE_DIR / "database" / "users.json"
 
 
 def load_temoignages():
@@ -90,24 +96,287 @@ def save_actualites(data):
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-# --- Admin Auth ---
-def check_auth(username, password):
-    return username == ADMIN_USERNAME and password == ADMIN_PASSWORD
+# --- User Management ---
+def load_users():
+    """Charge les utilisateurs depuis le fichier JSON."""
+    try:
+        with open(USERS_DB_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data.get("users", [])
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_users(users):
+    """Sauvegarde les utilisateurs dans le fichier JSON."""
+    data = {"users": users, "meta": {"updated_at": datetime.now().isoformat()}}
+    with open(USERS_DB_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+
+
+def get_user_by_username(username):
+    """Récupère un utilisateur par son nom d'utilisateur."""
+    users = load_users()
+    for user in users:
+        if user["username"] == username:
+            return user
+    return None
+
+
+def get_user_by_id(user_id):
+    """Récupère un utilisateur par son ID."""
+    users = load_users()
+    for user in users:
+        if user["id"] == user_id:
+            return user
+    return None
+
+
+def verify_password(password, password_hash):
+    """Vérifie un mot de passe contre son hash."""
+    return check_password_hash(password_hash, password)
+
+
+def create_user(username, password, email, role="admin"):
+    """Crée un nouvel utilisateur avec un mot de passe hashé."""
+    users = load_users()
+    new_user = {
+        "id": max([u["id"] for u in users], default=0) + 1,
+        "username": username,
+        "password_hash": generate_password_hash(password),
+        "email": email,
+        "role": role,
+        "created_at": datetime.now().isoformat(),
+        "last_login": None,
+    }
+    users.append(new_user)
+    save_users(users)
+    return new_user
+
+
+def update_last_login(user_id):
+    """Met à jour la date de dernière connexion."""
+    users = load_users()
+    for user in users:
+        if user["id"] == user_id:
+            user["last_login"] = datetime.now().isoformat()
+            break
+    save_users(users)
+
+
+# --- Session-based Auth ---
+def generate_session_token():
+    """Génère un token de session sécurisé."""
+    return secrets.token_urlsafe(32)
 
 
 def requires_auth(f):
+    """Décorateur pour protéger les routes admin avec une session."""
     @wraps(f)
     def decorated(*args, **kwargs):
-        auth = request.authorization
-        if not auth or not check_auth(auth.username, auth.password):
-            return Response(
-                "Authentification requise",
-                401,
-                {"WWW-Authenticate": 'Basic realm="Admin"'},
-            )
+        user_id = session.get("user_id")
+        if not user_id:
+            return redirect(url_for("admin_login", next=request.url))
+        user = get_user_by_id(user_id)
+        if not user:
+            session.clear()
+            return redirect(url_for("admin_login", next=request.url))
         return f(*args, **kwargs)
-
     return decorated
+
+
+# --- Auth Routes ---
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    """Page de connexion admin."""
+    if session.get("user_id"):
+        return redirect(url_for("admin_dashboard"))
+
+    error = None
+    next_url = request.args.get("next", url_for("admin_dashboard"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if not username or not password:
+            error = "Veuillez remplir tous les champs."
+        else:
+            user = get_user_by_username(username)
+            if user and verify_password(password, user["password_hash"]):
+                session.clear()
+                session["user_id"] = user["id"]
+                session["username"] = user["username"]
+                session.permanent = True
+                update_last_login(user["id"])
+                flash("Connexion réussie", "success")
+                return redirect(next_url)
+            else:
+                error = "Nom d'utilisateur ou mot de passe incorrect."
+
+    return render_template("admin/login.html", error=error, next_url=next_url)
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    """Déconnexion admin."""
+    session.clear()
+    flash("Vous avez été déconnecté", "success")
+    return redirect(url_for("admin_login"))
+
+
+# --- Admin-only decorator ---
+def requires_admin(f):
+    """Décorateur pour protéger les routes réservées à l'utilisateur 'admin'."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        user_id = session.get("user_id")
+        if not user_id:
+            return redirect(url_for("admin_login", next=request.url))
+        user = get_user_by_id(user_id)
+        if not user or user["username"] != "admin":
+            flash("Accès refusé : réservé à l'administrateur principal", "error")
+            return redirect(url_for("admin_dashboard"))
+        return f(*args, **kwargs)
+    return decorated
+
+
+# --- User Management Routes ---
+@app.route("/admin/users")
+@requires_admin
+def admin_users():
+    """Liste des utilisateurs (admin seulement)."""
+    users = load_users()
+    # Ne pas afficher le hash du mot de passe
+    safe_users = [
+        {k: v for k, v in u.items() if k != "password_hash"}
+        for u in users
+    ]
+    return render_template("admin/users.html", users=safe_users)
+
+
+@app.route("/admin/users/new", methods=["GET", "POST"])
+@requires_admin
+def admin_user_new():
+    """Créer un nouvel utilisateur (admin seulement)."""
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        email = request.form.get("email", "").strip()
+        role = request.form.get("role", "admin")
+
+        errors = []
+        if not username:
+            errors.append("Le nom d'utilisateur est requis.")
+        if not password:
+            errors.append("Le mot de passe est requis.")
+        if not email:
+            errors.append("L'email est requis.")
+        elif "@" not in email:
+            errors.append("Email invalide.")
+
+        users = load_users()
+        if any(u["username"] == username for u in users):
+            errors.append("Ce nom d'utilisateur existe déjà.")
+
+        if errors:
+            for error in errors:
+                flash(error, "error")
+        else:
+            create_user(username, password, email, role)
+            flash(f"Utilisateur '{username}' créé avec succès", "success")
+            return redirect(url_for("admin_users"))
+
+    return render_template("admin/user_form.html", user=None, form_action=url_for("admin_user_new"))
+
+
+@app.route("/admin/users/<int:user_id>/edit", methods=["GET", "POST"])
+@requires_admin
+def admin_user_edit(user_id):
+    """Modifier un utilisateur (admin seulement)."""
+    users = load_users()
+    user = next((u for u in users if u["id"] == user_id), None)
+    if not user:
+        flash("Utilisateur non trouvé", "error")
+        return redirect(url_for("admin_users"))
+
+    # Empêcher la suppression/modification de soi-même (sauf pour le mot de passe)
+    current_user_id = session.get("user_id")
+    if user_id == current_user_id:
+        flash("Vous ne pouvez pas modifier votre propre compte depuis cette page", "error")
+        return redirect(url_for("admin_users"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip()
+        role = request.form.get("role", "admin")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        errors = []
+        if not username:
+            errors.append("Le nom d'utilisateur est requis.")
+        if not email:
+            errors.append("L'email est requis.")
+        elif "@" not in email:
+            errors.append("Email invalide.")
+
+        # Vérifier unicité du username (sauf pour l'utilisateur actuel)
+        if any(u["username"] == username and u["id"] != user_id for u in users):
+            errors.append("Ce nom d'utilisateur existe déjà.")
+
+        if new_password:
+            if new_password != confirm_password:
+                errors.append("Les mots de passe ne correspondent pas.")
+            if len(new_password) < 8:
+                errors.append("Le mot de passe doit contenir au moins 8 caractères.")
+
+        if errors:
+            for error in errors:
+                flash(error, "error")
+        else:
+            user["username"] = username
+            user["email"] = email
+            user["role"] = role
+            if new_password:
+                user["password_hash"] = generate_password_hash(new_password)
+            save_users(users)
+            flash(f"Utilisateur '{username}' modifié avec succès", "success")
+            return redirect(url_for("admin_users"))
+
+    safe_user = {k: v for k, v in user.items() if k != "password_hash"}
+    return render_template(
+        "admin/user_form.html",
+        user=safe_user,
+        form_action=url_for("admin_user_edit", user_id=user_id)
+    )
+
+
+@app.route("/admin/users/<int:user_id>/delete", methods=["POST"])
+@requires_admin
+def admin_user_delete(user_id):
+    """Supprimer un utilisateur (admin seulement)."""
+    current_user_id = session.get("user_id")
+    if user_id == current_user_id:
+        flash("Vous ne pouvez pas supprimer votre propre compte", "error")
+        return redirect(url_for("admin_users"))
+
+    users = load_users()
+    user = next((u for u in users if u["id"] == user_id), None)
+    if not user:
+        flash("Utilisateur non trouvé", "error")
+        return redirect(url_for("admin_users"))
+
+    # Empêcher la suppression du dernier admin
+    admin_count = sum(1 for u in users if u["role"] == "admin")
+    if user["role"] == "admin" and admin_count <= 1:
+        flash("Impossible de supprimer le dernier administrateur", "error")
+        return redirect(url_for("admin_users"))
+
+    users = [u for u in users if u["id"] != user_id]
+    save_users(users)
+    flash(f"Utilisateur '{user['username']}' supprimé", "success")
+    return redirect(url_for("admin_users"))
 
 
 # Mapping URL -> (endpoint_name, template_name)

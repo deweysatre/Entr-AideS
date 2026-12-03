@@ -1,0 +1,85 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Gestion des utilisateurs — Administration Entr'AideS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Gestion des utilisateurs</h2>
+    <a href="{{ url_for('admin_user_new') }}" class="btn-icon" style="background: var(--green); color: #173A16; border-color: var(--green);">
+        + Nouvel utilisateur
+    </a>
+</div>
+
+<div class="flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+{% if users %}
+<div style="overflow-x: auto;">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom d'utilisateur</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Créé le</th>
+                <th>Dernière connexion</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>
+                    <strong>{{ user.username }}</strong>
+                    {% if user.username == 'admin' %}
+                    <span class="badge badge-evenement" style="margin-left: 8px; font-size: 10px;">Principal</span>
+                    {% endif %}
+                </td>
+                <td>{{ user.email }}</td>
+                <td>
+                    <span class="badge badge-{{ 'evenement' if user.role == 'admin' else 'projet' }}">
+                        {{ user.role }}
+                    </span>
+                </td>
+                <td>{{ user.created_at[:10] if user.created_at else '-' }}</td>
+                <td>
+                    {% if user.last_login %}
+                        {{ user.last_login[:16].replace('T', ' ') }}
+                    {% else %}
+                        <span style="color: var(--muted);">Jamais</span>
+                    {% endif %}
+                </td>
+                <td class="actions-cell">
+                    {% if user.username != 'admin' %}
+                    <a href="{{ url_for('admin_user_edit', user_id=user.id) }}" class="btn-icon">Modifier</a>
+                    <form method="POST" action="{{ url_for('admin_user_delete', user_id=user.id) }}" style="display: inline;" onsubmit="return confirm('Supprimer cet utilisateur ?')">
+                        <button type="submit" class="btn-icon delete">Supprimer</button>
+                    </form>
+                    {% else %}
+                    <span style="color: var(--muted); font-size: 13px;">Protégé</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="icon">👥</div>
+    <p>Aucun utilisateur trouvé.</p>
+    <a href="{{ url_for('admin_user_new') }}" class="btn-icon" style="background: var(--green); color: #173A16; border-color: var(--green);">
+        Créer le premier utilisateur
+    </a>
+</div>
+{% endif %}
+{% endblock %}

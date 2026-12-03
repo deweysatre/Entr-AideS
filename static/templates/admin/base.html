@@ -291,7 +291,11 @@
                     <a href="{{ url_for('admin_actions') }}" class="{% if request.endpoint == 'admin_actions' %}active{% endif %}">Actions</a>
                     <a href="{{ url_for('admin_actualites') }}" class="{% if request.endpoint == 'admin_actualites' %}active{% endif %}">Actualités</a>
                     <a href="{{ url_for('admin_temoignages') }}" class="{% if request.endpoint == 'admin_temoignages' %}active{% endif %}">Témoignages</a>
+                    {% if session.get('username') == 'admin' %}
+                    <a href="{{ url_for('admin_users') }}" class="{% if request.endpoint == 'admin_users' %}active{% endif %}">Utilisateurs</a>
+                    {% endif %}
                     <a class="nav-cta" href="{{ url_for('index') }}" target="_blank">Voir le site</a>
+                    <a href="{{ url_for('admin_logout') }}" style="background: var(--surface); color: var(--deep-blue); border-color: var(--line);">Déconnexion</a>
                 </nav>
             </header>
 
