@@ -18,15 +18,29 @@ if [[ -f ".env.prod" ]]; then
     set -a
     source .env.prod
     set +a
-elif [[ -f ".env.dev" ]]; then
-    echo "⚠️  Utilisation .env.dev (pas de .env.prod trouvé)"
-    set -a
-    source .env.dev
-    set +a
 else
-    echo "❌ Aucun fichier .env trouvé"
+    echo "❌ Fichier .env.prod manquant. Lancez setup-prod.sh d'abord."
     exit 1
 fi
+
+# Validation secrets production
+if [[ "${FLASK_ENV}" != "production" ]]; then
+    echo "❌ FLASK_ENV doit être 'production' en prod"
+    exit 1
+fi
+if [[ "${FLASK_DEBUG}" != "0" ]]; then
+    echo "❌ FLASK_DEBUG doit être '0' en prod"
+    exit 1
+fi
+if [[ ${#SECRET_KEY} -lt 32 ]]; then
+    echo "❌ SECRET_KEY trop courte (min 32 caractères)"
+    exit 1
+fi
+if [[ ${#ADMIN_PASSWORD} -lt 16 ]]; then
+    echo "❌ ADMIN_PASSWORD trop court (min 16 caractères)"
+    exit 1
+fi
+echo "✅ Validation configuration production OK"
 
 # Vérifier venv
 if [[ ! -d ".venv" ]]; then

@@ -41,16 +41,19 @@ else
     echo "✅ Certificats: certs/localhost.pem / certs/localhost-key.pem"
 fi
 
-# 5. Fichier .env.dev si absent
+# 5. Fichier .env.dev si absent - Génère des secrets uniques
 if [[ ! -f ".env.dev" ]]; then
-    cat > .env.dev <<'EOF'
-SECRET_KEY=dev-secret-change-in-production
+    SECRET_KEY=$(openssl rand -hex 32)
+    ADMIN_PASSWORD=$(openssl rand -base64 16 | tr -d "=+/" | cut -c1-16)
+    cat > .env.dev <<EOF
+SECRET_KEY=${SECRET_KEY}
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=changeme
+ADMIN_PASSWORD=${ADMIN_PASSWORD}
 FLASK_ENV=development
 FLASK_DEBUG=1
 EOF
-    echo "✅ Créé .env.dev (modifiez les secrets !)"
+    echo "✅ Créé .env.dev avec secrets générés"
+    echo "   ADMIN_PASSWORD: ${ADMIN_PASSWORD}"
 fi
 
 # 6. Dossiers static/templates

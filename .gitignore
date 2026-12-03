@@ -2,4 +2,6 @@
 .venv
 __pycache__/
 certs/
-.env*
+.env.dev
+.env.prod
+.env.local

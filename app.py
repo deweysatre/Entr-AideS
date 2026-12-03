@@ -32,11 +32,25 @@ app.config['PREFERRED_URL_SCHEME'] = 'https'
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY", "dev-secret-change-in-production"
 )
-# Session configuration
+
+# Session configuration (définir AVANT validation pour que les checks puissent lire la config)
+flask_env = os.environ.get("FLASK_ENV", "development")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SECURE"] = True  # Requires HTTPS
+app.config["SESSION_COOKIE_SECURE"] = flask_env == "production"  # True en prod, False en dev
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
+
+# Validation sécurité au démarrage
+flask_debug = os.environ.get("FLASK_DEBUG", "1")
+secret_key = app.config["SECRET_KEY"]
+
+if flask_env == "production":
+    if secret_key == "dev-secret-change-in-production" or len(secret_key) < 32:
+        raise RuntimeError("SECRET_KEY invalide en production : doit faire 32+ caractères et ne pas être la valeur par défaut")
+    if flask_debug != "0":
+        raise RuntimeError("FLASK_DEBUG doit être 0 en production")
+    if not app.config["SESSION_COOKIE_SECURE"]:
+        raise RuntimeError("SESSION_COOKIE_SECURE doit être True en production")
 
 # Chemin vers les fichiers de données
 BASE_DIR = Path(__file__).parent

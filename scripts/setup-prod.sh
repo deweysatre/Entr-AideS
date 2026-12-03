@@ -48,17 +48,33 @@ sudo -u "$SERVICE_USER" .venv/bin/pip install --upgrade pip
 sudo -u "$SERVICE_USER" .venv/bin/pip install -r requirements.txt 2>/dev/null || \
     sudo -u "$SERVICE_USER" .venv/bin/pip install flask gunicorn werkzeug
 
-# 5. Fichier .env.prod (à remplir !)
+# 5. Fichier .env.prod - Génère des secrets forts et impose modification
 if [[ ! -f ".env.prod" ]]; then
+    SECRET_KEY=$(openssl rand -hex 32)
+    ADMIN_PASSWORD=$(openssl rand -base64 32 | tr -d "=+/" | cut -c1-24)
     cat > .env.prod <<EOF
-SECRET_KEY=$(openssl rand -hex 32)
+SECRET_KEY=${SECRET_KEY}
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=$(openssl rand -base64 16)
+ADMIN_PASSWORD=${ADMIN_PASSWORD}
 FLASK_ENV=production
+FLASK_DEBUG=0
 EOF
     chown "$SERVICE_USER:$SERVICE_USER" .env.prod
     chmod 600 .env.prod
-    echo "⚠️  CRÉÉ .env.prod — MODIFIEZ LES SECRETS AVANT DE LANCER !"
+    echo ""
+    echo "✅ Créé .env.prod avec secrets générés :"
+    echo "   SECRET_KEY: ${SECRET_KEY}"
+    echo "   ADMIN_PASSWORD: ${ADMIN_PASSWORD}"
+    echo ""
+    echo "⚠️  IMPORTANT : Sauvegardez ces identifiants !"
+    echo "   Le mot de passe admin ne sera plus affiché."
+fi
+
+# Vérifier que .env.prod a été personnalisé (pas les valeurs par défaut)
+if grep -q "votre-cle-secrete-ici\|votre-mot-de-passe" .env.prod 2>/dev/null; then
+    echo "❌ ERREUR: .env.prod contient encore des valeurs par défaut !"
+    echo "   Éditez .env.prod avec de vrais secrets avant de continuer."
+    exit 1
 fi
 
 # 6. Dossiers données
