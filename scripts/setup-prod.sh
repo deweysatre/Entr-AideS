@@ -48,21 +48,21 @@ sudo -u "$SERVICE_USER" .venv/bin/pip install --upgrade pip
 sudo -u "$SERVICE_USER" .venv/bin/pip install -r requirements.txt 2>/dev/null || \
     sudo -u "$SERVICE_USER" .venv/bin/pip install flask gunicorn werkzeug
 
-# 5. Fichier .env.prod - Génère des secrets forts et impose modification
-if [[ ! -f ".env.prod" ]]; then
+# 5. Fichier .env - Génère des secrets forts et impose modification
+if [[ ! -f ".env" ]]; then
     SECRET_KEY=$(openssl rand -hex 32)
     ADMIN_PASSWORD=$(openssl rand -base64 32 | tr -d "=+/" | cut -c1-24)
-    cat > .env.prod <<EOF
+    cat > .env <<EOF
 SECRET_KEY=${SECRET_KEY}
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=${ADMIN_PASSWORD}
 FLASK_ENV=production
 FLASK_DEBUG=0
 EOF
-    chown "$SERVICE_USER:$SERVICE_USER" .env.prod
-    chmod 600 .env.prod
+    chown "$SERVICE_USER:$SERVICE_USER" .env
+    chmod 600 .env
     echo ""
-    echo "✅ Créé .env.prod avec secrets générés :"
+    echo "✅ Créé .env avec secrets générés :"
     echo "   SECRET_KEY: ${SECRET_KEY}"
     echo "   ADMIN_PASSWORD: ${ADMIN_PASSWORD}"
     echo ""
@@ -70,10 +70,10 @@ EOF
     echo "   Le mot de passe admin ne sera plus affiché."
 fi
 
-# Vérifier que .env.prod a été personnalisé (pas les valeurs par défaut)
-if grep -q "votre-cle-secrete-ici\|votre-mot-de-passe" .env.prod 2>/dev/null; then
-    echo "❌ ERREUR: .env.prod contient encore des valeurs par défaut !"
-    echo "   Éditez .env.prod avec de vrais secrets avant de continuer."
+# Vérifier que .env a été personnalisé (pas les valeurs par défaut)
+if grep -q "votre-cle-secrete-ici\|votre-mot-de-passe" .env 2>/dev/null; then
+    echo "❌ ERREUR: .env contient encore des valeurs par défaut !"
+    echo "   Éditez .env avec de vrais secrets avant de continuer."
     exit 1
 fi
 
@@ -143,7 +143,7 @@ Type=notify
 User=$SERVICE_USER
 Group=$SERVICE_USER
 WorkingDirectory=$PROJECT_DIR
-EnvironmentFile=$PROJECT_DIR/.env.prod
+EnvironmentFile=$PROJECT_DIR/.env
 ExecStart=$PROJECT_DIR/.venv/bin/gunicorn \\
     --workers 4 \\
     --worker-class sync \\
@@ -199,10 +199,10 @@ echo ""
 echo "✅ Setup production terminé !"
 echo ""
 echo "📋 Prochaines étapes :"
-echo "1. Éditer $PROJECT_DIR/.env.prod (SECRET_KEY, ADMIN_PASSWORD)"
+echo "1. Éditer $PROJECT_DIR/.env (SECRET_KEY, ADMIN_PASSWORD)"
 echo "2. Lancer : systemctl start entraides"
 echo "3. Vérifier : systemctl status entraides"
 echo "4. Logs : journalctl -u entraides -f"
 echo ""
 echo "🌐 Site : https://$DOMAIN"
-echo "🔧 Admin : https://$DOMAIN/admin (user: admin, pass: voir .env.prod)"
+echo "🔧 Admin : https://$DOMAIN/admin (user: admin, pass: voir .env)"

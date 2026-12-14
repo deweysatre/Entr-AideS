@@ -41,18 +41,18 @@ else
     echo "✅ Certificats: certs/localhost.pem / certs/localhost-key.pem"
 fi
 
-# 5. Fichier .env.dev si absent - Génère des secrets uniques
-if [[ ! -f ".env.dev" ]]; then
+# 5. Fichier .env si absent - Génère des secrets uniques
+if [[ ! -f ".env" ]]; then
     SECRET_KEY=$(openssl rand -hex 32)
     ADMIN_PASSWORD=$(openssl rand -base64 16 | tr -d "=+/" | cut -c1-16)
-    cat > .env.dev <<EOF
+    cat > .env <<EOF
 SECRET_KEY=${SECRET_KEY}
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=${ADMIN_PASSWORD}
 FLASK_ENV=development
 FLASK_DEBUG=1
 EOF
-    echo "✅ Créé .env.dev avec secrets générés"
+    echo "✅ Créé .env avec secrets générés"
     echo "   ADMIN_PASSWORD: ${ADMIN_PASSWORD}"
 fi
 
@@ -64,7 +64,7 @@ echo "✅ Setup dev terminé !"
 echo ""
 echo "Pour lancer :"
 echo "  source .venv/bin/activate"
-echo "  source .env.dev"
+echo "  source .env"
 echo "  ./launch-dev.sh"
 echo ""
 echo "Ou en une commande :"

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from functools import wraps
 from pathlib import Path
 
+from dotenv import load_dotenv
 from flask import (
     Flask,
     flash,
@@ -25,6 +26,9 @@ app = Flask(
     static_url_path="/static",
     template_folder="static/templates",
 )
+
+load_dotenv(Path(__file__).parent / ".env")
+
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 app.config['PREFERRED_URL_SCHEME'] = 'https'
 

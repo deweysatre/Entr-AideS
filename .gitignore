@@ -2,7 +2,5 @@
 .venv
 __pycache__/
 certs/
-.env.dev
-.env.prod
-.env.local
+.env*
 database/users.json
